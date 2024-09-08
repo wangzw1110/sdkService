@@ -72,9 +72,9 @@ public class LockingHint extends IndirectHint implements Rule, HasParentPotentia
         } else if (degree == 2)
             return 3.2; // X-Wing
         else if (degree == 3)
-            return 3.8; // Swordfish
+            return 5.8; // Swordfish
         else
-            return 5.2; // Jellyfish
+            return 6.2; // Jellyfish
     }
 
     public String getName() {

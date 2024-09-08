@@ -76,7 +76,7 @@ public class HiddenSetHint extends IndirectHint implements Rule, HasParentPotent
     public String getName() {
         final String[] groupNames = new String[] {"数对", "三数对", "四数对"};
         int degree = values.length;
-        return "隐性 " + groupNames[degree - 2];
+        return "隐性" + groupNames[degree - 2];
     }
 
     public Collection<Potential> getRuleParents(Grid initialGrid, Grid currentGrid) {

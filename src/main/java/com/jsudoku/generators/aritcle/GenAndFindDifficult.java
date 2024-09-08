@@ -11,10 +11,11 @@ import java.util.List;
 
 public class GenAndFindDifficult {
 
-    private static final String FILE_PATH = "/Users/williamw/Documents/Sudoku/solutions/solutionText.html";
-    static String testString = "009060005080000370003800000200090000100020080030005040000106008006000200900080500";
+    private static final String FILE_PATH = "/Users/williamw/Documents/Sudoku/solutions/";
+    private static final String FILE_NAME = "solutionTextFile.html";
+    static String testString = "800010004010020050004906100005602400630090012008107500009508200060070080500060009";
 
-    private HtmlFileOutputer output = new HtmlFileOutputer(FILE_PATH);
+    private HtmlFileOutputer output = new HtmlFileOutputer(FILE_PATH, FILE_NAME);
 
     private SdkUtils utils = new SdkUtils();
 

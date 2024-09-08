@@ -2,7 +2,6 @@ package com.jsudoku.generators;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import diuf.sudoku.Grid;
-import diuf.sudoku.Settings;
 import diuf.sudoku.generator.Generator;
 import diuf.sudoku.generator.Symmetry;
 import diuf.sudoku.solver.Hint;
@@ -14,11 +13,9 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class SdkUtils {
 
@@ -27,12 +24,25 @@ public class SdkUtils {
     Generator gen = new Generator();
 
     LocalDate startDate = LocalDate.now();
+
+    public List<Symmetry> getSymmetries() {
+        return symmetries;
+    }
+
     private List<Symmetry> symmetries = new ArrayList<>();
 
 
     public SdkUtils() {
-        symmetries.add(Symmetry.None);
+        //symmetries.add(Symmetry.None);
+        symmetries.add(Symmetry.Horizontal);
+        symmetries.add(Symmetry.Vertical);
+        symmetries.add(Symmetry.Full);
         RuleSettings.settings();
+    }
+
+    public String toHtml(String gstring) {
+        Grid grid = parseString(gstring);
+        return toHtml(grid);
     }
 
     public String toHtml(Grid grid) {
@@ -110,6 +120,27 @@ public class SdkUtils {
         return date.toString();
     }
 
+    public String getDateString(String dateString) {
+        try {
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
+
+            LocalDate currentDate = LocalDate.parse(dateString, formatter);
+            int year = currentDate.getYear();
+            int month = currentDate.getMonthValue();
+            int day = currentDate.getDayOfMonth();
+
+            StringBuilder date = new StringBuilder();
+            date.append(year).append("年");
+            date.append(month).append("月");
+            date.append(day).append("日");
+
+            return date.toString();
+        } catch (DateTimeParseException e) {
+            System.out.println("The provided string does not match the expected format.");
+        }
+        return null;
+    }
+
     public String getDateString(LocalDate date) {
 
         StringBuilder dateString = new StringBuilder();
@@ -173,30 +204,57 @@ public class SdkUtils {
         return htmlTable.toString();
     }
 
-    public void output2JSONFile(Map<String, Object> resultMap, String filepath, LocalDate date) {
-
+    public void output2JSONFile(Map<String, Object> resultMap, String filepath,String year) {
         try {
-            // 将 Map 或数组转换为 JSON 字符串
             String jsonString = objectMapper.writeValueAsString(resultMap);
-
             FileOutputStream outputStream = new FileOutputStream(filepath);
-
-
             byte[] jsonBytes = jsonString.getBytes();
 
-            outputStream.write(("var puzzleData" + date.getYear() + " = ").getBytes());
+            outputStream.write(("var puzzleData" + year + " = ").getBytes());
             outputStream.write(jsonBytes);
             outputStream.write(";\n".getBytes());
+            outputStream.write(("module.exports = puzzleData" + year + ";").getBytes());
 
-            outputStream.write(("module.exports = puzzleData" + date.getYear() + ";").getBytes());
-
-            System.out.println("问题已成功写入到" + filepath + "JSON 文件。");
+            System.out.println("问题已成功写入到" + filepath + "的JSON 文件。");
         } catch (FileNotFoundException e) {
             System.out.println("写入问题时出现错误：" + e.getMessage());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
 
+    public void output2JSONFile(Collection resultMap, String filepath) {
+        try {
+            String jsonString = objectMapper.writeValueAsString(resultMap);
+            FileOutputStream outputStream = new FileOutputStream(filepath);
+            byte[] jsonBytes = jsonString.getBytes();
+
+            outputStream.write(jsonBytes);
+            outputStream.write(";\n".getBytes());
+
+            System.out.println("问题已成功写入到 " + filepath + " 的文件。");
+        } catch (FileNotFoundException e) {
+            System.out.println("写入问题时出现错误：" + e.getMessage());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void output2JSONFile(Map<String, Object> resultMap, String filepath) {
+        try {
+            String jsonString = objectMapper.writeValueAsString(resultMap);
+            FileOutputStream outputStream = new FileOutputStream(filepath);
+            byte[] jsonBytes = jsonString.getBytes();
+
+            outputStream.write(jsonBytes);
+            outputStream.write(";\n".getBytes());
+
+            System.out.println("问题已成功写入到 " + filepath + " 的文件。");
+        } catch (FileNotFoundException e) {
+            System.out.println("写入问题时出现错误：" + e.getMessage());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public Map<String, ?> readFromJsonFile(String filepath) {
@@ -205,6 +263,11 @@ public class SdkUtils {
 
             byte[] fileBytes = Files.readAllBytes(Paths.get(filepath));
             String fileContent = new String(fileBytes); //.split("=");
+
+            if(fileContent.indexOf("=")>5){
+                String[] fileContents = fileContent.split("=");
+                fileContent = fileContents[1];
+            }
 
             HashMap<String, ?> jsonMap = objectMapper.readValue(fileContent, HashMap.class);
 
@@ -221,10 +284,16 @@ public class SdkUtils {
     public Map<String, ?> generate(int index, StringBuilder problem, StringBuilder solution, Const.level level) {
 
 
+        String dateString = getDateString(index);
+
+        Map pmap = generateMap(problem, solution, level, dateString);
+
+        return pmap;
+    }
+
+    public Map generateMap(StringBuilder problem, StringBuilder solution, Const.level level, String dateString) {
         Generator gen = new Generator();
         Grid grid = gen.generate(symmetries, level.getMinDiff(), level.getMaxDiff());
-
-        String dateString = getDateString(index);
 
         Solver solver = new Solver(grid);
         solver.rebuildPotentialValues();
@@ -235,7 +304,7 @@ public class SdkUtils {
         problem.append("</div><div class=\"page-break\"></div>");
 
 
-        Map pmap = getPuzzleMap(index, grid, getDiffChines(difficulty), solver);
+        Map pmap = getPuzzleMap(dateString, grid, getDiffChines(difficulty), solver);
 
         //solver.solve(null);
 
@@ -243,15 +312,13 @@ public class SdkUtils {
         solution.append(toHtml(grid));
         solution.append("</div><div class=\"page-break\"></div>");
 
-        System.out.println("No." + index + " " + dateString + " " + level.getMinDiff() + "-" + level.getMaxDiff() + " done. ");
-
+        System.out.println("No." + dateString + " " + level.getMinDiff() + "-" + level.getMaxDiff() + " done. ");
         return pmap;
-
     }
 
-    public Map getPuzzleMap(int index, Grid grid, String difficulty, Solver solver) {
+    public Map getPuzzleMap(String dateString, Grid grid, String difficulty, Solver solver) {
         Map problem = new HashMap();
-        problem.put("date", getDateString(index));
+        problem.put("date", dateString);
         problem.put("grid", toNumberString(grid));
         problem.put("difficulty", difficulty);
 
@@ -265,13 +332,15 @@ public class SdkUtils {
 
 
     public String getDiffChines(double d) {
-        if (d <= 2) {
+        if (d <= 1.2) {
             return "简单";
         }
-        if (d <= 4)
+        if (d <= 2)
             return "普通";
+        if(d<=4)
+            return "困难";
 
-        return "困难";
+        return "大师";
     }
 
     public int getIndex(String today, String anotherday) {

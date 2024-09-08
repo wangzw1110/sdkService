@@ -17,9 +17,10 @@ public class MyEvaluator {
 
     String[] direct = new String[]{};
 
-    public void MyEvaluator(){
-        counting=0;
+    public void MyEvaluator() {
+        counting = 0;
     }
+
     public int evaluate2(Grid g) {
 
         Grid grid = new Grid();
@@ -34,7 +35,7 @@ public class MyEvaluator {
                 intersting += result.get(key);
             }
         }
-        if(counting%10==0) {
+        if (counting % 10 == 0) {
             System.out.println("======  Evaluating:" + counting);
             counting++;
         }
@@ -43,7 +44,7 @@ public class MyEvaluator {
     }
 
 
-    private HashMap<String, ?> getHintPath(Grid grid){
+    private HashMap<String, ?> getHintPath(Grid grid) {
         HashMap<String, Integer> result = new HashMap<>();
         Solver solver = new Solver(grid);
         solver.rebuildPotentialValues();
@@ -82,7 +83,7 @@ public class MyEvaluator {
         return result;
     }
 
-    private HashMap<String, ?> getHintnamePath(Grid grid){
+    private HashMap<String, ?> getHintnamePath(Grid grid) {
         HashMap<String, Integer> result = new HashMap<>();
         Solver solver = new Solver(grid);
         solver.rebuildPotentialValues();
@@ -118,6 +119,7 @@ public class MyEvaluator {
 
         return result;
     }
+
     public int evaluate(Grid g) {
         Grid grid = new Grid();
         g.copyTo(grid);
@@ -145,12 +147,12 @@ public class MyEvaluator {
 
         int intersting = 0;
         for (String key : result.keySet()) {
-            System.out.println(key + ": " + result.get(key));
+            //System.out.println(key + ": " + result.get(key));
             if (!key.contains("唯一")) {
                 intersting += result.get(key);
             }
         }
-        if(counting%10==0) {
+        if (counting % 10 == 0) {
             System.out.println("======  Evaluating:" + counting);
             counting++;
         }

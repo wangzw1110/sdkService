@@ -1,5 +1,6 @@
 package com.jsudoku.generators.aritcle;
 
+import com.jsudoku.generators.FileOutputer;
 import com.jsudoku.generators.HtmlFileOutputer;
 import com.jsudoku.generators.RuleSettings;
 import diuf.sudoku.Grid;
@@ -16,10 +17,13 @@ import java.util.TreeMap;
 
 public class GenerateAritical {
 
-    private static final String FILE_PATH = "/Users/williamw/Documents/Sudoku/solutions/text.html";
-    static String testString = "305927806029638570876154932530062709600079053790513068953786020060295387287341695";
+    private static final String FILE_PATH = "/Users/williamw/Documents/Sudoku/solution-new/";
 
-    private HtmlFileOutputer output = new HtmlFileOutputer(FILE_PATH);
+
+    private static final String FILE_NAME = "solution.html";
+    static String testString = "407010306306000908090000040000123000103604802000000000600000004000805000030209070";
+
+    private FileOutputer output = new HtmlFileOutputer(FILE_PATH, FILE_NAME);
 
     public static void main(String[] args) {
 
@@ -102,7 +106,7 @@ public class GenerateAritical {
             output.print("<h2>第" + index + "步");
 
             if(diff>=2.0){
-                output.print(grid, initGrid);
+                output.print(grid, initGrid, hint);
             }
             output.print(dialog);
             hint.apply();
@@ -110,7 +114,7 @@ public class GenerateAritical {
         }
         output.print("完成解答");
         System.out.println(grid.toSingleString());
-        output.print(grid, initGrid);
+        output.print(grid, initGrid , null);
 
 
         output.output2File();

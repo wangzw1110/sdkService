@@ -31,7 +31,7 @@ public class GenerateToWx {
 
         for (int index = 0; index < max; index++) {
 
-            Grid grid = gen.generate(symmetries, 1.0, 2.0);
+            Grid grid = gen.generate(symmetries, 1.0, 1.5);
 
             Solver solver = new Solver(grid);
             solver.rebuildPotentialValues();

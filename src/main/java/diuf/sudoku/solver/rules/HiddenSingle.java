@@ -46,6 +46,7 @@ public class HiddenSingle implements DirectHintProducer {
                     int uniqueIndex = potentialIndexes.nextSetBit(0);
                     Cell cell = region.getCell(uniqueIndex);
                     boolean isAlone = region.getEmptyCellCount() == 1;
+                    //boolean isAlone = region.getEmptyCellCount() <3 ;
                     /*if (isAlone == aloneOnly)
                         accu.add(new HiddenSingleHint(this, region, cell, value, isAlone));
 

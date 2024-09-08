@@ -34,7 +34,12 @@ public class HiddenSingleHint extends DirectHint implements Rule {
     }
 
     public String getName() {
-        return "隐式唯一";
+        if (isAlone)
+            return "唯一解";
+        else if (getRegion() instanceof Grid.Block)
+            return "隐式唯一";
+        else
+            return "隐式唯一";
     }
 
     public String getClueHtml(boolean isBig) {

@@ -1,19 +1,27 @@
 package com.jsudoku.generators;
 
 import diuf.sudoku.Grid;
+import diuf.sudoku.solver.Hint;
 
 import java.io.*;
 import java.util.BitSet;
 
-public class HtmlFileOutputer {
+public class HtmlFileOutputer implements FileOutputer {
 
-    private String filepath = "/Users/williamw/Documents/Sudoku/sudokuProblems/";
+    protected String filepath = "/Users/williamw/Documents/Sudoku/sudokuProblems/";
 
+    protected String filename;
+
+    protected String outputpath;
     private static String HEAD_FILEPATH ="/Users/williamw/Documents/Sudoku/solutions/head.html";
-    private StringBuilder text = new StringBuilder();
+    protected StringBuilder text = new StringBuilder();
 
-    public HtmlFileOutputer(String fp) {
+    public HtmlFileOutputer(String fp, String filename) {
         this.filepath = fp;
+        this.filename = filename;
+        this.outputpath = fp + filename;
+
+
     }
 
     public void print(String o) {
@@ -23,7 +31,7 @@ public class HtmlFileOutputer {
     }
 
     public void output2File() {
-        try (FileOutputStream outputStream = new FileOutputStream(filepath)) {
+        try (FileOutputStream outputStream = new FileOutputStream(outputpath)) {
             byte[] textBytes = text.toString().getBytes();
             String head = readHead();
             outputStream.write(head.getBytes());
@@ -37,6 +45,11 @@ public class HtmlFileOutputer {
 
     }
 
+
+    @Override
+    public void print(Grid grid, Grid initGrid, Hint hint) {
+        this.print(grid,initGrid);
+    }
 
     public void print(Grid grid, Grid initGrid) {
         int lineLable = 0;

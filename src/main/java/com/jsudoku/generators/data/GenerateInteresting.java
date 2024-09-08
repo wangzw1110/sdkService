@@ -3,6 +3,7 @@ package com.jsudoku.generators.data;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.jsudoku.generators.RuleSettings;
+import com.jsudoku.generators.SdkUtils;
 import com.jsudoku.generators.tool.MyGenerator;
 import diuf.sudoku.Grid;
 import diuf.sudoku.generator.Generator;
@@ -15,16 +16,21 @@ import java.util.Map;
 
 public class GenerateInteresting {
 
+    SdkUtils utils = new SdkUtils();
+
+    String filepath = "/Users/williamw/IdeaProjects/sudokuService/src/test/insteresting.json";
 
     public static void main(String[] args) {
 
         int max = 1;
         int interestingLevel = 6;
         GenerateInteresting gi = new GenerateInteresting();
-        gi.genInteresting(max, interestingLevel);;
+        gi.genInteresting(max, interestingLevel);
+        ;
     }
-    public void genInteresting(int max, int interestingLevel){
-       // RuleSettings.settings();
+
+    public void genInteresting(int max, int interestingLevel) {
+        RuleSettings.settings();
 
         MyGenerator gen = new MyGenerator();
 
@@ -36,25 +42,16 @@ public class GenerateInteresting {
             System.out.println(grid.toSingleString());
             Solver solver = new Solver(grid);
             solver.rebuildPotentialValues();
-            double diff = solver.analyseDifficulty(0,9);
+            double diff = solver.analyseDifficulty(0, 9);
             solver.solve(null);
 
-            System.out.println(grid.toSingleString() +"\tDiff:"+diff);
+            System.out.println(grid.toSingleString() + "\tDiff:" + diff);
 
         }
-        System.out.println("done.");
+
+        utils.output2JSONFile(resultMap, filepath);
+        System.out.println("done. ");
 
 
-        // 创建 ObjectMapper 对象
-        ObjectMapper objectMapper = new ObjectMapper();
-
-        try {
-            // 将 Map 或数组转换为 JSON 字符串
-            String jsonString = objectMapper.writeValueAsString(resultMap);
-            System.out.println(jsonString);
-        } catch (
-                JsonProcessingException e) {
-            e.printStackTrace();
-        }
     }
 }
