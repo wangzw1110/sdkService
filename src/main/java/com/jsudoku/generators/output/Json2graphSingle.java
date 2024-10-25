@@ -1,0 +1,183 @@
+package com.jsudoku.generators.output;
+
+import com.jsudoku.generators.SdkUtils;
+import diuf.sudoku.Grid;
+
+import javax.imageio.ImageIO;
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.util.Map;
+
+public class Json2graphSingle {
+
+
+    static String outputFilepath = "/Users/williamw/Documents/Sudoku/WxDailySudoku/newGen/";
+
+      SdkUtils utils = new SdkUtils();
+
+    public static void main(String[] args) {
+        Json2graphSingle j2g = new Json2graphSingle();
+
+        SdkUtils utils = new SdkUtils();
+
+        BufferedImage[] images = new BufferedImage[3];
+
+
+        String eaysgrid = "006080100020040080800203004002408300580000067009506200300807002060020050008010700";
+        String mediumgrid = "090000306000005007005400200509000000000067800000020600400072060070148000000000002";
+        String hardgrid = "000049500700080040160050080000702000096000000000004060000000300802090700010000052";
+        String mastergrid = "000010002060200003050007180400080005920050000008001790102040000000000007090008020";
+        String datek="20241003";
+
+        String dates = "2024年10月3日";
+        images[0] = j2g.paint2png(eaysgrid, dates+" 简单", datek + "_easy");
+        images[1] = j2g.paint2png(mediumgrid, dates+" 普通", datek + "_normal");
+        images[2] = j2g.paint2png(hardgrid, dates+" 困难", datek + "_hard");
+        j2g.paint2png(mastergrid, dates+" 大师", datek + "_master");
+
+
+
+        j2g.combineImages(images, datek);
+    }
+
+
+
+    public BufferedImage paint2png(String gridstring, String datelevel, String filename) {
+        Grid grid = utils.parseString(gridstring);
+        BufferedImage image = createNineGridImage(grid, datelevel);
+        try {
+            ImageIO.write(image, "PNG", new File(outputFilepath + filename + ".PNG"));
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return image;
+    }
+
+    private BufferedImage createNineGridImage(Grid grid, String datelevel) {
+
+        Color lightGray = new Color((int) (Long.parseLong("E0E0E0", 16) | 0xFF000000), true);
+
+        int gridSize = 9;
+        int cellWidth = 60; // 每个格子的宽度
+        int cellHeight = 60; // 每个格子的高度
+        int padding = 35;
+        int bottom = 5;
+        int imageWidth = gridSize * cellWidth + 2 * padding;
+        int imageHeight = gridSize * cellHeight + 2 * padding;
+        BufferedImage image = new BufferedImage(imageWidth, imageHeight, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2d = image.createGraphics();
+
+
+//        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+
+//        String[] defaultFont =  ge.getAvailableFontFamilyNames();
+//
+//        for(String str : defaultFont)
+//          System.out.println("default Font: "+str);
+
+        // 设置渲染质量
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2d.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+
+
+        //g2d.setColor(new Color(255, 255, 255, 128));
+        //g2d.fillRect(0, 0, image.getWidth(), image.getHeight());
+
+        // 绘制格子
+
+
+        for (int i = 0; i < gridSize; i++) {
+            for (int j = 0; j < gridSize; j++) {
+                int value = grid.getCellValue(j, i);
+                int x = j * cellWidth + padding;
+                int y = i * cellHeight + 2 * padding - bottom;
+                g2d.setStroke(new BasicStroke(1));
+                if (value == 0)
+                    g2d.setColor(new Color(255, 255, 255, 128));
+                else
+                    g2d.setColor(lightGray);
+                g2d.fillRect(x, y, cellWidth, cellHeight);
+
+                g2d.setColor(Color.DARK_GRAY);
+                g2d.drawRect(x, y, cellWidth, cellHeight);
+                //F0F0F0
+
+                if (value == 0)
+                    continue;
+                // 绘制数字
+                g2d.setColor(Color.BLACK);
+
+                String number = String.valueOf(value);
+                //Font font = new Font(defaultFont[0], Font.BOLD, 58);
+                Font font = new Font(".AppleSystemUIFont", Font.TRUETYPE_FONT, 40);
+                g2d.setFont(font);
+
+                FontMetrics metrics = g2d.getFontMetrics();
+                int textWidth = metrics.stringWidth(number);
+                int textHeight = metrics.getHeight() - 15;
+                g2d.drawString(number, x + (cellWidth - textWidth) / 2 + 1, y + (cellHeight + textHeight) / 2);
+            }
+        }
+        for (int i = 0; i < gridSize; i++) {
+            for (int j = 0; j < gridSize; j++) {
+                if (i % 3 == 0 && j % 3 == 0) {
+                    int x = j * cellWidth + padding;
+                    int y = i * cellHeight + 2 * padding - bottom;
+                    g2d.setStroke(new BasicStroke(3));
+                    g2d.setColor(Color.BLACK);
+                    g2d.drawRect(x, y, cellWidth * 3, cellHeight * 3);
+                    //System.out.println("drawing red " + x + "," + y);
+                }
+            }
+        }
+
+
+        Font font = new Font(".AppleSystemUIFont", Font.PLAIN, 24);
+        g2d.setFont(font);
+        //String title = "2024年9月2日 简单";
+        FontMetrics metrics = g2d.getFontMetrics();
+        int textWidth = metrics.stringWidth(datelevel);
+        g2d.drawString(datelevel, (imageWidth - textWidth) / 2, 40);
+
+        g2d.dispose();
+        return image;
+    }
+
+
+    public static void combineImages(BufferedImage[] images, String filename){
+    //,BufferedImage image2,BufferedImage image3,BufferedImage image4) {
+        int width = images[0].getWidth();
+        int height = images[0].getHeight();
+        // 假设所有图片大小相同
+        int combinedWidth = width*images.length;
+        int combinedHeight = (int) Math.round(height*1.35);
+        int startheight = (int) Math.round(height*.35)/2;
+        // 创建一个新的BufferedImage对象，用于存储拼接后的图片
+        BufferedImage combinedImage = new BufferedImage(combinedWidth, combinedHeight, BufferedImage.TYPE_INT_ARGB);
+
+
+        // 将图片绘制到新创建的BufferedImage对象上
+        Graphics2D g2d = combinedImage.createGraphics();
+
+        g2d.setColor(new Color(255, 255, 255, 128));
+        g2d.fillRect(0, 0, combinedImage.getWidth(), combinedImage.getHeight());
+
+        for(int i=0; i<images.length; i++) {
+            g2d.drawImage(images[images.length-i-1], i*width, startheight, null);
+        }
+
+
+        try {
+            ImageIO.write(combinedImage, "PNG", new File(outputFilepath + filename + ".PNG"));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+
+        g2d.dispose();
+    }
+
+}

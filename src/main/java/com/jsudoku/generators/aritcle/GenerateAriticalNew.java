@@ -16,14 +16,13 @@ public class GenerateAriticalNew {
 
 
     private static final String FILE_NAME = "solution.html";
-    static String testString = "070000000200016000500300100008004200000000300704029080302100000000042000000500006";
+    static String testString = "000000000000389000860102034000020000021803450007000100040906080052000360000000000";
 
     private FileOutputer output = new HtmlGrap2FileOutputer(FILE_PATH, FILE_NAME);
 
     public static void main(String[] args) {
 
        // RuleSettings.settings();
-        System.out.println("hello world");
 
         GenerateAriticalNew ga = new GenerateAriticalNew();
 
@@ -99,7 +98,7 @@ public class GenerateAriticalNew {
            // System.out.println("====step===="+index+"\n"+dialog);
             double diff = rule.getDifficulty();
             //output.print("<h2>step" + index + ": " +rule.getName()+" "+diff+"</h2>");
-            output.print("<h2>第" + index + "步: ");
+            output.print("<h2>第" + index + "步: "+rule.getName()+"</h2>");
 
             //if(diff>=2.0){
                 output.print(grid, initGrid, hint);

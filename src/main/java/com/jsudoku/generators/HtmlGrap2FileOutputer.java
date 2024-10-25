@@ -33,7 +33,7 @@ public class HtmlGrap2FileOutputer extends HtmlFileOutputer {
         g2g.paintNextHint(grid, initGrid, hint, filename);
 
         StringBuilder htmlTable = new StringBuilder();
-        //htmlTable.append("<image class='img-board' src = 'img/"+filename+".png' />\n");
+        htmlTable.append("<image class='img-board' src = 'img/"+filename+".png' />\n");
         //htmlTable.append("<h3 style='color:red'>插入图片"+filename+"</h3> \n");
 
         text.append(htmlTable);
@@ -47,7 +47,7 @@ public class HtmlGrap2FileOutputer extends HtmlFileOutputer {
         g2g.paintGameBoard(grid,initGrid,"",filename);
 
         StringBuilder htmlTable = new StringBuilder();
-        //htmlTable.append("<image class='img-board' src = 'img/"+filename+".png' />\n");
+        htmlTable.append("<image class='img-board' src = 'img/"+filename+".png' />\n");
        // htmlTable.append("<h3 style='color:blue'>插入图片"+filename+"</h3> \n");
 
         text.append(htmlTable);

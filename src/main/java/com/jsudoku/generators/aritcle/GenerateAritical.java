@@ -17,11 +17,11 @@ import java.util.TreeMap;
 
 public class GenerateAritical {
 
-    private static final String FILE_PATH = "/Users/williamw/Documents/Sudoku/solution-new/";
+    private static final String FILE_PATH = "/Users/williamw/Documents/Sudoku/solutions/";
 
 
     private static final String FILE_NAME = "solution.html";
-    static String testString = "407010306306000908090000040000123000103604802000000000600000004000805000030209070";
+    static String testString = "000060800000002034900080607030709000045000000020605000200030509000004018000070400";
 
     private FileOutputer output = new HtmlFileOutputer(FILE_PATH, FILE_NAME);
 

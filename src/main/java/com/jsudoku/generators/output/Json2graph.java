@@ -14,7 +14,7 @@ public class Json2graph {
 
     static String gridstring = "002000750000090000700000300096003000107000002040000010005020004000100036400036900";
 
-    static String outputFilepath = "/Users/williamw/Documents/Sudoku/WxDailySudoku/newGen202409/";
+    static String outputFilepath = "/Users/williamw/Documents/Sudoku/WxDailySudoku/newGen202410/";
 
     //static String inputfilepath = "/Users/williamw/IdeaProjects/sudokuService/src/test/puzzle.dat.js";
     static String inputfilepath = "/Users/williamw/WeChatProjects/dailySudokuMini/PuzzleDatas.2024.js";
@@ -32,7 +32,7 @@ public class Json2graph {
 
             int mind = Integer.parseInt(datek);
 
-            if (mind < 20240900)
+            if (mind < 20241000)
                 continue;
 
             Map puzzle = (Map) realresult.get(datek);

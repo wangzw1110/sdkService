@@ -1,4 +1,4 @@
-package com.jsudoku.generators.puzzle;
+package com.jsudoku.interesting;
 
 import com.jsudoku.generators.HtmlFileOutputer;
 import com.jsudoku.generators.SdkUtils;
@@ -7,6 +7,8 @@ import diuf.sudoku.generator.Generator;
 import diuf.sudoku.solver.DirectHint;
 import diuf.sudoku.solver.Hint;
 import diuf.sudoku.solver.Solver;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.HashMap;
 import java.util.List;
@@ -15,6 +17,11 @@ import java.util.List;
  * 最简单路径下，每种hint用到了几次
  */
 public class JudgePuzzleInteresting {
+
+    static final String[] SPINNER = {"|", "/", "-", "\\"};
+    static int spinerIter = 0;
+
+    Logger logger = LoggerFactory.getLogger(this.getClass());
     private static final String FILE_PATH = "/Users/williamw/Documents/Sudoku/solutions/";
     private static final String FILE_NAME = "solutionText.html";
 
@@ -48,13 +55,14 @@ public class JudgePuzzleInteresting {
     HtmlFileOutputer output = new HtmlFileOutputer(FILE_PATH, FILE_NAME);
     static String testString = "056000800000001000700540000003009508000030720008004906100490000000006000084000300";
     static String testString1 = "503000401000000000008000200400819002010504060080070050020040010000050000900703006";
-    static String testString2 = "780030000405000002610000000800000007000020900000009610000180000007400060200097000";
+    static String testString2 = "000060800000002034900080607030709000045000000020605000200030509000004018000070400";
 
     public static void main(String[] args) {
         JudgePuzzleInteresting judge = new JudgePuzzleInteresting();
 
         int interestingLevel = judge.judge(testString2, true);
         System.out.println("interesting level " + interestingLevel);
+        
     }
 
     public Grid generateInteresting(int level, boolean log) {
@@ -79,8 +87,8 @@ public class JudgePuzzleInteresting {
 
     public int judge(Grid grid, boolean log) {
         if (log) {
-            System.out.println("\n======= Judge Begin After Total Count "+totalCnt+"=======");
-            System.out.println(grid.toSingleString());
+            logger.info("\n======= Judge Begin After Total Count "+totalCnt+"=======");
+            logger.info(grid.toSingleString());
         }
         Solver solver = new Solver(grid);
         solver.rebuildPotentialValues();
@@ -93,12 +101,12 @@ public class JudgePuzzleInteresting {
                 difficulty = solver.getDifficulty();
             }
             if (hits.isEmpty()) {
-                System.out.println("*** no hint ***");
+                logger.info("*** no hint ***");
                 break;
             }
 
             Hint hint = hits.get(0);
-            //System.out.println("============= STEP "+index+" =============");
+            //logger.info("============= STEP "+index+" =============");
             for (Hint hit : hits) {
                 hint = utils.theEasyOne(hint, hit);
             }
@@ -126,17 +134,17 @@ public class JudgePuzzleInteresting {
 
         if (log) {
             for (String key : result.keySet()) {
-                System.out.println(key + ": " + result.get(key));
+                logger.info(key + ": " + result.get(key));
             }
 
-            System.out.println(grid.toSingleString());
-            System.out.println("Direct: " + directCnt + ", Indirect:" + indirectCnt);
-            System.out.println("difficulty: " + difficulty);
+            logger.info(grid.toSingleString());
+            logger.info("Direct: " + directCnt + ", Indirect:" + indirectCnt);
+            logger.info("difficulty: " + difficulty);
         } else {
-            System.out.print(".");
+            printRunning();
             totalCnt++;
             if(totalCnt%100==0){
-                System.out.println("\n");
+                logger.info("totalCnt: "+totalCnt);
             }
         }
 
@@ -146,6 +154,16 @@ public class JudgePuzzleInteresting {
         else
             return indirectCnt;
     }
+
+    protected synchronized static void printRunning(){
+        spinerIter++;
+        if(spinerIter>=SPINNER.length){
+            spinerIter = spinerIter%SPINNER.length;
+        }
+        System.out.print("\b"+SPINNER[spinerIter]);
+
+    }
+
 
 
     public int getHardcore() {

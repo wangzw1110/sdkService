@@ -2,12 +2,15 @@ package com.jsudoku.generators;
 
 import diuf.sudoku.Grid;
 import diuf.sudoku.solver.Hint;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.*;
 import java.util.BitSet;
 
 public class HtmlFileOutputer implements FileOutputer {
 
+    Logger logger = LoggerFactory.getLogger(this.getClass());
     protected String filepath = "/Users/williamw/Documents/Sudoku/sudokuProblems/";
 
     protected String filename;
@@ -36,9 +39,9 @@ public class HtmlFileOutputer implements FileOutputer {
             String head = readHead();
             outputStream.write(head.getBytes());
             outputStream.write(textBytes);
-            System.out.println("已成功写入到" + filepath + " 文件。");
+            logger.debug("已成功写入到" + filepath + " 文件。");
         } catch (FileNotFoundException e) {
-            System.out.println("写入时出现错误：" + e.getMessage());
+            logger.error("写入时出现错误：" + e.getMessage());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -168,15 +171,15 @@ public class HtmlFileOutputer implements FileOutputer {
 
     public String readHead() {
         StringBuilder head = new StringBuilder();
-        System.out.println("start reading: " + HEAD_FILEPATH);
+        logger.info("start reading: " + HEAD_FILEPATH);
         try (BufferedReader reader = new BufferedReader(new FileReader(HEAD_FILEPATH))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 head.append(line);
             }
-            System.out.println("成功读取Head.html");
+            logger.debug("成功读取Head.html");
         } catch (IOException e) {
-            System.out.println("没有读到Head文件：" + e.getMessage());
+            logger.error("没有读到Head文件：" + e.getMessage());
         }
         return head.toString();
     }

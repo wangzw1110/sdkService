@@ -7,9 +7,12 @@ import diuf.sudoku.generator.Symmetry;
 import diuf.sudoku.solver.Hint;
 import diuf.sudoku.solver.Rule;
 import diuf.sudoku.solver.Solver;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.*;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -19,7 +22,7 @@ import java.util.*;
 
 public class SdkUtils {
 
-
+    Logger logger = LoggerFactory.getLogger(this.getClass());
     ObjectMapper objectMapper = new ObjectMapper();
     Generator gen = new Generator();
 
@@ -204,7 +207,7 @@ public class SdkUtils {
         return htmlTable.toString();
     }
 
-    public void output2JSONFile(Map<String, Object> resultMap, String filepath,String year) {
+    public void output2JSONFile(Map<String, Object> resultMap, String filepath, String year) {
         try {
             String jsonString = objectMapper.writeValueAsString(resultMap);
             FileOutputStream outputStream = new FileOutputStream(filepath);
@@ -260,11 +263,11 @@ public class SdkUtils {
     public Map<String, ?> readFromJsonFile(String filepath) {
         try {
             // 从JSON文件中读取对象
-
-            byte[] fileBytes = Files.readAllBytes(Paths.get(filepath));
+            Path fpath = Paths.get(filepath);
+            byte[] fileBytes = Files.readAllBytes(fpath);
             String fileContent = new String(fileBytes); //.split("=");
 
-            if(fileContent.indexOf("=")>5){
+            if (fileContent.indexOf("=") > 5) {
                 String[] fileContents = fileContent.split("=");
                 fileContent = fileContents[1];
             }
@@ -273,6 +276,31 @@ public class SdkUtils {
 
             System.out.println(jsonMap);
             return jsonMap;
+            // 处理读取到的对象
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        return null;
+    }
+
+    public ArrayList<String> readFromTxtFile(String filepath) {
+        try {
+            // 从JSON文件中读取对象
+            Path fpath = Paths.get(filepath);
+            byte[] fileBytes = Files.readAllBytes(fpath);
+            String[] fileContent = new String(fileBytes).split("\n");
+
+
+            ArrayList list = new ArrayList<>();
+            String txt = null;
+            for(int i=0;i <fileContent.length; i++){
+                txt = fileContent[i].split(",")[1];
+                list.add(txt);
+            }
+
+            return list;
+
             // 处理读取到的对象
         } catch (IOException e) {
             e.printStackTrace();
@@ -337,7 +365,7 @@ public class SdkUtils {
         }
         if (d <= 2)
             return "普通";
-        if(d<=4)
+        if (d <= 4)
             return "困难";
 
         return "大师";
@@ -447,11 +475,19 @@ public class SdkUtils {
 
         String[] chars = s.split("");
         for (int j = 0; j < 9; j++)
-            for (int i = 0; i < 9; i++)
-            {
-                ret.setCellValue( j , i,Integer.parseInt(chars[i * 9 + j]));
+            for (int i = 0; i < 9; i++) {
+                ret.setCellValue(j, i, Integer.parseInt(chars[i * 9 + j]));
             }
 
         return ret;
+    }
+
+    public String solve2answer(String problem) {
+        Grid grid = parseString(problem);
+        Solver solver = new Solver(grid);
+        solver.rebuildPotentialValues();
+        solver.solve(null);
+        return  grid.toSingleString();
+
     }
 }
