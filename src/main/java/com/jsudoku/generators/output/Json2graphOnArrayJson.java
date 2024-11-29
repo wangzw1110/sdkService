@@ -15,10 +15,10 @@ public class Json2graphOnArrayJson {
 
     static String gridstring = "002000750000090000700000300096003000107000002040000010005020004000100036400036900";
 
-    static String outputFilepath = "/Users/williamw/Documents/Sudoku/WxDailySudoku/newGen202411/";
+    static String outputFilepath = "/Users/williamw/Documents/Sudoku/WxDailySudoku/newGen202501/";
 
     //static String inputfilepath = "/Users/williamw/IdeaProjects/sudokuService/src/test/puzzle.dat.js";
-    static String inputfilepath = "/Users/williamw/WeChatProjects/dailySudokuMini/PuzzleDatas.2024.js";
+    static String inputfilepath = "/Users/williamw/WeChatProjects/dailySudoku/miniprogram/PuzzleDatas.2025.js";
     SdkUtils utils = new SdkUtils();
 
     public static void main(String[] args) {
@@ -33,16 +33,13 @@ public class Json2graphOnArrayJson {
 
             int mind = Integer.parseInt(datek);
 
-            if (mind < 20241100)
+            if (mind < 20250100)
                 continue;
-            if(mind >20241200)
+            if(mind >20250200)
                 continue;
 
             ArrayList level = (ArrayList) realresult.get(datek);
             BufferedImage[] images = new BufferedImage[3];
-            //int index = 0;
-            String lev = k.toString();
-            //ArrayList level = (ArrayList) puzzle.get(k);
 
             String eaysgrid = level.get(0).toString();
             String mediumgrid = level.get(2).toString();
@@ -55,8 +52,7 @@ public class Json2graphOnArrayJson {
             images[2] = j2g.paint2png(hardgrid, dates+" 困难", datek + "_hard");
             j2g.paint2png(mastergrid, dates+" 大师", datek + "_master");
 
-
-            System.out.println("No." + couting++ + " done: " + datek + "_" + lev);
+            System.out.println("No." + couting++ + " done: " + datek);
 
             j2g.combineImages(images, datek);
         }

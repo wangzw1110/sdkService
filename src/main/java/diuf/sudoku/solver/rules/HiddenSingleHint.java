@@ -30,7 +30,7 @@ public class HiddenSingleHint extends DirectHint implements Rule {
         else if (getRegion() instanceof Grid.Block)
             return 1.2;
         else
-            return 1.5;
+            return 1.4;
     }
 
     public String getName() {

@@ -42,7 +42,7 @@ public class GenerateDailyBothToHtmlAndWX {
 
             Map easy = extracted(gen, symmetries, index, problem, solution, 1.0, 1.9);
             Map medium = extracted(gen, symmetries, index, problem, solution,  2.1, 3.0);
-            Map hard = extracted(gen, symmetries, index, problem, solution, 3.1, 8.0);
+            Map hard = extracted(gen, symmetries, index, problem, solution, 3.1, 5.0);
 
             Map<String, Map> pmap = new HashMap<String, Map>();
 

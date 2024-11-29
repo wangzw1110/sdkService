@@ -19,7 +19,7 @@ public class NakedSingleHint extends DirectHint implements Rule {
 
     public double getDifficulty() {
          // return 2.3;
-        return 1.4; // by williamw
+        return 1.5; // by williamw
     }
 
     public String getName() {

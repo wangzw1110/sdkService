@@ -105,7 +105,7 @@ public class DirectHiddenSetHint extends IndirectHint implements Rule {
         int degree = values.length;
         if (degree == 2)
             //return 2.0;
-            return 2.3; //by williamw
+            return 2.5; //by williamw
         else if (degree == 3)
             //return 2.5;
             return 3.6; //by williamw

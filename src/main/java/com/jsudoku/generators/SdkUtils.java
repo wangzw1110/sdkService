@@ -123,6 +123,30 @@ public class SdkUtils {
         return date.toString();
     }
 
+    public String getDateStringFrom(int startyear, int index) {
+
+        StringBuilder date = new StringBuilder();
+
+        LocalDate startOfYear = LocalDate.of(startyear, 1, 1);
+        // 计算并返回自1月1日起的第index天
+        LocalDate currentDate = startOfYear.plusDays(index );
+        int year = currentDate.getYear();
+        int month = currentDate.getMonthValue();
+        int day = currentDate.getDayOfMonth();
+
+        StringBuilder dateString = new StringBuilder();
+
+        dateString.append(year);
+        if (month < 10)
+            dateString.append('0');
+        dateString.append(month);
+        if (day < 10)
+            dateString.append('0');
+        dateString.append(day);
+
+        return dateString.toString();
+    }
+
     public String getDateString(String dateString) {
         try {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd");
