@@ -108,5 +108,9 @@ public class Bug4Hint extends BugHint implements Rule {
         return HtmlLoader.format(result, bugValuesAnd, bugCellsAnd, bugCellsOr, bugValuesOr,
                 lockedValue, regionName, removableValues);
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return toHtml();
+    }
 }

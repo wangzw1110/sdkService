@@ -13,23 +13,24 @@ import com.jsudoku.generators.model.PuzzleInteresting;
 
 
 
-public class GenerateReformInteresting {
+public class GenerateDaily2025ReformInteresting {
 
     SdkUtils utils = new SdkUtils();
 
-    static String easyfile="/Users/williamw/Documents/Sudoku/WxDailySudoku/2025/easy.2025.json";
-    static String mediumfile="/Users/williamw/Documents/Sudoku/WxDailySudoku/2025/medium.2025.json";
-    static String hardfile="/Users/williamw/Documents/Sudoku/WxDailySudoku/2025/hard.2025.json";
+    static String easyfile="/Users/williamw/Documents/Sudoku/WxDailySudoku/2022/easy.2022.json";
+    static String mediumfile="/Users/williamw/Documents/Sudoku/WxDailySudoku/2022/normal.2022.json";
+    static String hardfile="/Users/williamw/Documents/Sudoku/WxDailySudoku/2022/hard.2022.json";
+    static String masterfile="/Users/williamw/Documents/Sudoku/WxDailySudoku/2022/master.2022.json";
     static String interestfile="/Users/williamw/Documents/Sudoku/InterestingProblems/jsonresult.slice.1.json";
 
-    static String outputfilepath="/Users/williamw/Documents/Sudoku/WxDailySudoku/2025/";
+    static String outputfilepath="/Users/williamw/Documents/Sudoku/WxDailySudoku/2022/";
 
     static int maxCnt = 365;
 
-    static int year = 2025;
+    static int year = 2022;
     public static void main(String[] args) {
 
-        GenerateReformInteresting g = new GenerateReformInteresting();
+        GenerateDaily2025ReformInteresting g = new GenerateDaily2025ReformInteresting();
 
         g.runGen();
     }
@@ -38,7 +39,8 @@ public class GenerateReformInteresting {
         puzzles[0] = readFromFile(easyfile);
         puzzles[1] = readFromFile(mediumfile);
         puzzles[2] = readFromFile(hardfile);
-        puzzles[3] = readInterestingFile(interestfile);
+        puzzles[3] = readFromFile(masterfile);
+        //puzzles[3] = readInterestingFile(interestfile);
 
         for(int i=0;i<puzzles.length; i++){
             System.out.println(puzzles[i].size());
@@ -58,7 +60,7 @@ public class GenerateReformInteresting {
             index++;
         }
 
-        utils.output2JSONFile(result, outputfilepath + ".output.json", ""+year);
+        utils.output2JSONFile(result, outputfilepath + "total.output.json", ""+year);
 
     }
     public ArrayList<PuzzleData> readFromFile(String filepath){

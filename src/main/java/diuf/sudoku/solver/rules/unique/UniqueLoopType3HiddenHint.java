@@ -141,5 +141,9 @@ public class UniqueLoopType3HiddenHint extends UniqueLoopHint {
         }
         return true;
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return toHtml();
+    }
 }

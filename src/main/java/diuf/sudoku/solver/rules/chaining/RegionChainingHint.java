@@ -186,5 +186,9 @@ public class RegionChainingHint extends ChainingHint {
         }
         return htmlChains;
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return null;
+    }
 }

@@ -216,4 +216,9 @@ public class LockingHint extends IndirectHint implements Rule, HasParentPotentia
         return result;
     }
 
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return toHtml();
+    }
 }

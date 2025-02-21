@@ -266,4 +266,7 @@ public class Cell {
         other.potentialValues = (BitSet)this.potentialValues.clone();
     }
 
+    public void setPotentialValues(BitSet p) {
+        this.potentialValues = p;
+    }
 }

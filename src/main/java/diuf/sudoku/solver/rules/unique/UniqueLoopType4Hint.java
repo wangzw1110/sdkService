@@ -59,5 +59,9 @@ public class UniqueLoopType4Hint extends UniqueLoopHint {
                 cell2, region.toString());
         return result;
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return toHtml();
+    }
 }

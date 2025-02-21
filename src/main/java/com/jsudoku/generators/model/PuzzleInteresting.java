@@ -9,6 +9,9 @@ public class PuzzleInteresting extends PuzzleData{
     @JsonProperty("iLevel")
     int iLevel;
 
+    @JsonProperty("answer")
+    String answer;
+
     public PuzzleInteresting(){
 
     }

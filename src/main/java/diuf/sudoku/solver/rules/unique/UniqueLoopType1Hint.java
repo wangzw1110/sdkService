@@ -47,5 +47,9 @@ public class UniqueLoopType1Hint extends UniqueLoopHint {
         result = HtmlLoader.format(result, type, v1, v2, allCells, cellName);
         return result;
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return toHtml();
+    }
 }

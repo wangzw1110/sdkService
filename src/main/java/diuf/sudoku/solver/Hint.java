@@ -71,6 +71,8 @@ public abstract class Hint {
      */
     public abstract String toHtml();
 
+
+
     //TODO public abstract String toChinese();
     public abstract String getName();
 

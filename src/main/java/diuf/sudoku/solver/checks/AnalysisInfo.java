@@ -67,5 +67,9 @@ public class AnalysisInfo extends WarningHint {
     public String toString() {
         return "Sudoku Rating";
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return toHtml();
+    }
 }

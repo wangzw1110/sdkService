@@ -59,6 +59,12 @@ public class HiddenSetHint extends IndirectHint implements Rule, HasParentPotent
     }
 
     @Override
+    public String toWording() {
+        //TODO not finished yet
+        return null;
+    }
+
+    @Override
     public Grid.Region[] getRegions() {
         return new Grid.Region[] {this.region};
     }

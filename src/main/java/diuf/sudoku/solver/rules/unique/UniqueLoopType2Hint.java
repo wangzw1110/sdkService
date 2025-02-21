@@ -60,4 +60,9 @@ public class UniqueLoopType2Hint extends UniqueLoopHint {
         return result;
     }
 
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return toHtml();
+    }
 }

@@ -1,6 +1,8 @@
 package com.jsudoku.generators;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.jsudoku.generators.conqchain.GridEncoder;
+import diuf.sudoku.Cell;
 import diuf.sudoku.Grid;
 import diuf.sudoku.generator.Generator;
 import diuf.sudoku.generator.Symmetry;
@@ -513,5 +515,28 @@ public class SdkUtils {
         solver.solve(null);
         return  grid.toSingleString();
 
+    }
+
+    public Grid parseGridFromLongStr(String inputString) {
+        Grid g = new Grid();
+        for (int i = 0; i < inputString.length(); i += 5) {
+            String segment = inputString.substring(i, Math.min(i + 5, inputString.length()));
+            if (segment.length() == 5) {
+                char firstDigit = segment.charAt(0);
+                String remainingDigits = segment.substring(1);
+
+                GridEncoder encoder = new GridEncoder();
+                BitSet parsedBits = encoder.parseCandidates((short) Integer.parseInt(remainingDigits));
+
+                int value = Character.getNumericValue(firstDigit);
+                int x = (int) Math.floor(i / 45);
+                int y = (i / 5) % 9;
+                Cell c = g.getCell(y,x);
+                c.setValue(value);
+                c.setPotentialValues(parsedBits);
+            }
+        }
+        //System.out.println(g);
+        return g;
     }
 }

@@ -171,5 +171,9 @@ public class DirectHiddenSetHint extends IndirectHint implements Rule {
         return HtmlLoader.format(result, counter, cellList, valueList, regionName,
                 ruleName, hcellName, hvalueName);
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return toHtml();
+    }
 }

@@ -79,5 +79,9 @@ public class Bug1Hint extends BugHint implements Rule {
         result = HtmlLoader.format(result, andExtra, bugCell, orExtra, remList);
         return result;
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return toHtml();
+    }
 }

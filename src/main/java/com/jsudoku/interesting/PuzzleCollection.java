@@ -62,7 +62,4 @@ public class PuzzleCollection {
         return map;
     }
 
-
-
-
 }

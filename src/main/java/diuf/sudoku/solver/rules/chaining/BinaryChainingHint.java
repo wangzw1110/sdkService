@@ -183,5 +183,9 @@ public class BinaryChainingHint extends ChainingHint {
                     dstOnPotential.toStrongString(), chainOn, chainOff);
         return super.appendNestedChainsDetails(result);
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return null;
+    }
 }

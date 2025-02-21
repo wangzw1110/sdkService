@@ -29,7 +29,7 @@ public class Grid2graphTester {
 
 
         j2g.setOutputFilepath(allHints);
-        j2g.paintAllHint(gridstringeasy);
+        j2g.paintAllHint(gridstring);
 
         //System.out.println("No." + couting++ + " done: " + datek);
         //j2g.showFonts();

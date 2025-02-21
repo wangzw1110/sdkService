@@ -26,21 +26,26 @@ public class RuleSettings {
         techs.add(SolvingTechnique.XWing);
         techs.add(SolvingTechnique.HiddenPair);
         techs.add(SolvingTechnique.NakedTriplet);
-   //     techs.add(SolvingTechnique.Swordfish);
+
         techs.add(SolvingTechnique.HiddenTriplet);
         techs.add(SolvingTechnique.XYWing);
 
         //System.out.println("*********** limited technique set ********");
 
-/*
+
         techs.add(SolvingTechnique.HiddenQuad);
 
         techs.add(SolvingTechnique.NakedQuad);
         techs.add(SolvingTechnique.Jellyfish);
         techs.add(SolvingTechnique.XYZWing);
         techs.add(SolvingTechnique.UniqueLoop);
+
+
+        techs.add(SolvingTechnique.Swordfish);
+
         techs.add(SolvingTechnique.BivalueUniversalGrave);
         techs.add(SolvingTechnique.AlignedPairExclusion);
+
         techs.add(SolvingTechnique.ForcingChainCycle);
         techs.add(SolvingTechnique.AlignedTripletExclusion);
         techs.add(SolvingTechnique.NishioForcingChain);

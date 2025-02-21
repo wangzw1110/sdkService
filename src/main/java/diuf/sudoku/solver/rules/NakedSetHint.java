@@ -142,5 +142,9 @@ public class NakedSetHint extends IndirectHint implements Rule, HasParentPotenti
         return HtmlLoader.format(result, counter, cellList, valueList, regionName,
                 ruleName);
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return toHtml();
+    }
 }

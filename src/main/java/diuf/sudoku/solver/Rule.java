@@ -32,14 +32,13 @@ public interface Rule {
      * <li>1.9: Direct Claiming
      * <li>2.0: Direct Hidden Pair // by williamw ==>2.3
      * <li>2.3: Naked single //by williamw ==>1.9
-     * <li>2.5: Direct Hidden Triplet // by williamw ==>3.6
      * <li>2.6: Pointing
      * <li>2.8: Claiming
      * <li>3.0, 3.2, 3.4: Naked pair, X-Wing, Hidden pair
      * <li>3.6, 3.8, 4.0: Naked triplet, Swordfish, Hidden triplet //by williamw Swordfish -->5.8
      * <li>4.2, 4.4: XY-Wing, XYZ-Wing
      * <li>4.5 - 5.0: Unique Rectangles and Loops // by williamw UR -->5.5-6.0
-     * <li>5.0, 5.2, 5.4: Naked quad, Jellyfish, Hidden quad //by williamw Swordfish -->6.2
+     * <li>5.0, 5.2, 5.4: Naked quad, Jellyfish, Hidden quad //by williamw Jellyfish -->6.2
      * <li>5.6 - 6.0: Bivalue Universal Graves
      * <li>6.2: Aligned Pair Exclusion
      * <li>6.5 - 7.5: X-Cycles, Y-Cycles

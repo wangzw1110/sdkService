@@ -89,5 +89,9 @@ public class DoubleSolutionWarning extends WarningHint {
     public String toHtml() {
         return HtmlLoader.loadHtml(this, "DoubleSolution.html");
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return toHtml();
+    }
 }

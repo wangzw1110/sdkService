@@ -174,5 +174,9 @@ public class ForcingChainHint extends ChainingHint {
                 commonName);
         return super.appendNestedChainsDetails(result);
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return null;
+    }
 }

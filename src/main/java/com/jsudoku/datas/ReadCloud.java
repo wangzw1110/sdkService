@@ -13,7 +13,7 @@ import java.util.*;
 public class ReadCloud {
 
 
-    static String filePath = "/Users/williamw/Downloads/database_export.json"; // 替换为你的文件路径
+    static String filePath = "/Users/williamw/Documents/Sudoku/database_export-20241211.json"; // 替换为你的文件路径
 
     public static void main(String[] args) {
         ReadCloud rc = new ReadCloud();

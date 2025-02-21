@@ -254,5 +254,9 @@ public class AlignedExclusionHint extends IndirectHint implements Rule {
             result = result ^ cells[i].hashCode();
         return result;
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return toHtml();
+    }
 }

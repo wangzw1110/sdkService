@@ -159,5 +159,9 @@ public class DirectLockingHint extends IndirectHint implements Rule {
         result ^= value;
         return result;
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return toHtml();
+    }
 }

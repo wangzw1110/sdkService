@@ -78,6 +78,17 @@ public abstract class IndirectHint extends Hint {
             getCell().setValueAndCancel(getValue());
     }
 
+    /**
+     * By williamw
+     * to see what cell is removable before applied
+     */
+    public void seeRemovable(){
+        for (Cell cell : removablePotentials.keySet()) {
+            BitSet cellRemovablePotentials = removablePotentials.get(cell);
+            cell.removePotentialValues(cellRemovablePotentials);
+        }
+    }
+
 //  Visual representation
 
     /**
@@ -134,6 +145,13 @@ public abstract class IndirectHint extends Hint {
      */
     public abstract Collection<Link> getLinks(int viewNum);
 
+
+    /**
+     * 专门为Service加的中文wording
+     * 考虑多语言？
+     * @return
+     */
+    public abstract String toWording();
 
 
 }

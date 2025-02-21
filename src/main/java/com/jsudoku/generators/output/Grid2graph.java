@@ -81,7 +81,7 @@ public class Grid2graph {
         }
     }
 
-    private int getRegionEmptyCells(Hint hint) {
+    public int getRegionEmptyCells(Hint hint) {
         return hint.getRegions()[0].getEmptyCellCount();
     }
 
@@ -117,7 +117,7 @@ public class Grid2graph {
 
     }
 
-    private void paintHintBoard(String filename, String title, Hint hint) {
+    public void paintHintBoard(String filename, String title, Hint hint) {
 
         BufferedImage image = createImage();
         paintGameBoard(title);
@@ -139,7 +139,7 @@ public class Grid2graph {
         }
     }
 
-    private void parseString2Grid(String gridstring) {
+    public void parseString2Grid(String gridstring) {
         currentGrid = utils.parseString(gridstring);
         initGrid = new Grid();
         currentGrid.copyTo(initGrid);
@@ -148,14 +148,14 @@ public class Grid2graph {
         solver.rebuildPotentialValues();
     }
 
-    private String getHintNameByRule(Hint hint) {
+    public String getHintNameByRule(Hint hint) {
         if(hint == null)
             return "";
         Rule rule = (Rule) hint;
         return rule.getName();
     }
 
-    private double getHintDifficulty(Hint hint) {
+    public double getHintDifficulty(Hint hint) {
         Rule rule = (Rule) hint;
         return rule.getDifficulty();
     }

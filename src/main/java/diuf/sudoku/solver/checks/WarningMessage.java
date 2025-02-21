@@ -41,5 +41,9 @@ public class WarningMessage extends WarningHint {
         String result = HtmlLoader.loadHtml(this, htmlFile);
         return HtmlLoader.format(result, args);
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return toHtml();
+    }
 }

@@ -178,5 +178,9 @@ public class CellChainingHint extends ChainingHint {
         }
         return htmlChains;
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return null;
+    }
 }

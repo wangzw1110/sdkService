@@ -16,11 +16,11 @@ import java.util.Map;
 
 public class GenerateDaily2025 {
 
-    static String FILE_PATH ="/Users/williamw/Documents/Sudoku/WxDailySudoku/2025/";
+    public static String FILE_PATH ="/Users/williamw/Documents/Sudoku/WxDailySudoku/2022/";
 
 
     int max = 370;
-    static  LocalDate startDate = LocalDate.of(2025, 1, 1);
+    static  LocalDate startDate = LocalDate.of(2022, 1, 1);
 
     public static void main(String[] args) {
         RuleSettings.settings();
@@ -30,9 +30,11 @@ public class GenerateDaily2025 {
         fullSymm.add( Symmetry.Full);
 
         ArrayList<Symmetry> noneSymm = new ArrayList<>();
-        noneSymm.add(Symmetry.None);
-        //theGener.goGen(1.0, 2, "easy",fullSymm);
-        //theGener.goGen(2, 3, "normal",noneSymm);
+
+        theGener.goGen(1.0, 2, "easy",fullSymm);
+
+        noneSymm.add(Symmetry.Orthogonal);
+        theGener.goGen(2, 3, "normal",noneSymm);
         theGener.goGen(3, 5, "hard",noneSymm);
     }
 
@@ -44,7 +46,7 @@ public class GenerateDaily2025 {
 
         ArrayList<PuzzleData> puzzles = new ArrayList<>();
 
-        for(int index=0; index<max; index++) {
+        for(int index=1; index<=max; index++) {
             Grid grid = gen.generate(symm, minDiff , maxDiff);
 
             String gridStr = toNumberString(grid);
@@ -58,11 +60,13 @@ public class GenerateDaily2025 {
             String answer = toNumberString(grid);
             PuzzleData pd = new PuzzleData(gridStr,answer,difficulty);
             puzzles.add(pd);
-            System.out.print("NO."+index+"\t");
-            System.out.println(pd);
-
+            //System.out.print("NO."+index+"\t");
+            //System.out.println(pd);
+            System.out.print('.');
+            if(index%100 == 0)
+                System.out.println("\n");
         }
-        System.out.println("\ndone gen.");
+        System.out.println("\ndone gen. "+level);
         output2JSONFile(puzzles, level);
 
     }
@@ -88,7 +92,7 @@ public class GenerateDaily2025 {
 
             //outputStream.write(("module.exports = puzzleData"+startDate.getYear()+";").getBytes());
 
-            System.out.println("问题已成功写入到" + FILE_PATH + "JSON 文件。");
+            System.out.println("问题已成功写入到" + FILE_PATH + "的"+filename+"JSON 文件。");
         } catch (FileNotFoundException e) {
             System.out.println("写入问题时出现错误：" + e.getMessage());
         } catch (IOException e) {

@@ -197,5 +197,9 @@ public class XYWingHint extends IndirectHint implements Rule, HasParentPotential
         result = HtmlLoader.format(result, cell1, cell2, cell3, value, getX(), getY());
         return result;
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return toHtml();
+    }
 }

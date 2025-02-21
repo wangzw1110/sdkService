@@ -189,5 +189,9 @@ public class CycleHint extends ChainingHint {
                 onChain, offChain);
         return result;
     }
-
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return null;
+    }
 }

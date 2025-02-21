@@ -69,4 +69,9 @@ public class SolutionHint extends WarningHint {
         solution.copyTo(grid);
     }
 
+    @Override
+    public String toWording() {
+        //TODO not finished yet
+        return toHtml();
+    }
 }
