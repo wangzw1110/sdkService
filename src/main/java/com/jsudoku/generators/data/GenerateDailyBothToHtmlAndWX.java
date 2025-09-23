@@ -20,7 +20,7 @@ public class GenerateDailyBothToHtmlAndWX {
     static String FILE_PATH ="/Users/williamw/Documents/Sudoku/WxDailySudoku/2024/";
     static  String HTML_HEAD="";
 
-    static  LocalDate startDate = LocalDate.of(2024, 1, 1);
+    static  LocalDate startDate = LocalDate.of(202, 1, 1);
 
     public static void main(String[] args){
         RuleSettings.settings();

@@ -539,4 +539,15 @@ public class SdkUtils {
         //System.out.println(g);
         return g;
     }
+
+    public static void output2File(String text, String filepath){
+        try (FileOutputStream problemOutputStream = new FileOutputStream(filepath)) {
+            problemOutputStream.write(text.getBytes());
+        } catch (FileNotFoundException e) {
+            System.out.println("写入问题时出现错误：" + e.getMessage());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
 }

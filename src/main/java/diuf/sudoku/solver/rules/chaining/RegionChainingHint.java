@@ -158,8 +158,8 @@ public class RegionChainingHint extends ChainingHint {
         String assertions = "";
         for (Potential curTarget : chains.values()) {
             Potential curSource = getSrcPotential(curTarget);
-            assertions += "<li>If " + curSource.toWeakString()
-                    + ", then " + curTarget.toStrongString();
+            assertions += "<li>如果 " + curSource.toWeakString()
+                    + ", 那么 " + curTarget.toStrongString();
         }
         String valueName = Integer.toString(value);
         String regionName = region.toString();

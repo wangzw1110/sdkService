@@ -24,8 +24,6 @@ public class HtmlGrap2FileOutputer extends HtmlFileOutputer {
     }
 
 
-
-
     @Override
     public void print(Grid grid, Grid initGrid, Hint hint) {
 

@@ -412,11 +412,11 @@ public abstract class ChainingHint extends IndirectHint implements Rule, HasPare
             rule.append("(");
             rule.append(rules.size() + 1);
             rule.append(") ");
-            rule.append("If ");
+            rule.append("-> ");
             for (int i = p.parents.size() - 1; i >= 0; i--) {
                 if (i < p.parents.size() - 1) {
                     if (i == 0)
-                        rule.append(" and ");
+                        rule.append(" 和 ");
                     else
                         rule.append(", ");
                 }
@@ -428,17 +428,18 @@ public abstract class ChainingHint extends IndirectHint implements Rule, HasPare
                     if (pIndex >= 0)
                         rule.append(pIndex + 1);
                     else
-                        rule.append("initial assumption");
+                        rule.append("初始假设");
                     rule.append(")");
                 }
             }
-            rule.append(", then ");
-            rule.append(p.toStrongString());
             if (p.explanation != null) {
-                rule.append(" (");
+                rule.append("，由于");
                 rule.append(p.explanation);
-                rule.append(")");
+                //rule.append("，");
             }
+            rule.append("，于是");
+            rule.append(p.toStrongString());
+
 
             potentials.add(p);
             rules.add(rule.toString());

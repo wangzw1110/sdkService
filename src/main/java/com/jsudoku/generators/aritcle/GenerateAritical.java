@@ -21,7 +21,7 @@ public class GenerateAritical {
 
 
     private static final String FILE_NAME = "solution.html";
-    static String testString = "007000800080205030120030056000418000000000000000762000910020087070103040003000500";
+    static String testString = "100400800040030009009006450050300000000001600000070002004010900700800004020004080";
 
     private FileOutputer output = new HtmlFileOutputer(FILE_PATH, FILE_NAME);
 

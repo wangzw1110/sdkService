@@ -100,13 +100,14 @@ public class Potential {
     }
 
     public String toWeakString() {
-        return cell.toString() + (isOn ? " contains " : " does not contain ") +
-            "the value " + value;
+        return cell.toString() + (isOn ? "是" : " 不是") + "数字" + value;
+
+        //return cell.toString() + (isOn ? " contains " : " does not contain ") + "the value " + value;
     }
 
     public String toStrongString() {
-        return cell.toString() + (isOn ? " must contain " : " cannot contain ") +
-            "the value " + value;
+        return cell.toString() + (isOn ? "必须是" : "不可能是") +
+            "数字" + value;
     }
 
 }

@@ -3,17 +3,17 @@ package com.jsudoku.generators.output;
 import com.jsudoku.generators.SdkUtils;
 import diuf.sudoku.Cell;
 import diuf.sudoku.Grid;
+import diuf.sudoku.Link;
 import diuf.sudoku.solver.*;
+import diuf.sudoku.solver.rules.chaining.ChainingHint;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.util.BitSet;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class Grid2graph {
 
@@ -128,12 +128,12 @@ public class Grid2graph {
 
     private void write2File(BufferedImage image, String filename) {
         try {
-            BufferedImage fileImage = new BufferedImage(450,450,image.getType());
+            BufferedImage fileImage = new BufferedImage(450, 450, image.getType());
             Graphics2D gg2d = fileImage.createGraphics();
 
             gg2d.drawImage(image.getScaledInstance(450, 450, Image.SCALE_SMOOTH), 0, 0, null);
             //ImageIO.write(image, "PNG", new File(outputFilepath + filename + ".PNG"));
-            ImageIO.write(fileImage,"PNG",new File(outputFilepath + filename + ".png"));
+            ImageIO.write(fileImage, "PNG", new File(outputFilepath + filename + ".png"));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -149,7 +149,7 @@ public class Grid2graph {
     }
 
     public String getHintNameByRule(Hint hint) {
-        if(hint == null)
+        if (hint == null)
             return "";
         Rule rule = (Rule) hint;
         return rule.getName();
@@ -252,7 +252,6 @@ public class Grid2graph {
     }
 
 
-
     public void paintAllValues() {
         for (int i = 0; i < gridSize; i++) {
             for (int j = 0; j < gridSize; j++) {
@@ -268,8 +267,9 @@ public class Grid2graph {
         for (int i = 0; i < gridSize; i++) {
             for (int j = 0; j < gridSize; j++) {
                 int value = currentGrid.getCellValue(j, i);
-                if(value!=highlightValue)
-                    continue;;
+                if (value != highlightValue)
+                    continue;
+                ;
                 int x = getCellX(j);
                 int y = getCellY(i);
                 paintValueInCell(value, x, y);
@@ -283,7 +283,6 @@ public class Grid2graph {
             return;
         }
         // 绘制数字
-
         String number = String.valueOf(value);
 
         if (value != this.getHighLightValue()) {
@@ -444,7 +443,94 @@ public class Grid2graph {
             //System.out.println("Green Cell:" + gc.getX() + "," + gc.getY());
             paintCandiCell(gc, green.get(gc), ColorGreen);
         }
+
+        if (hit instanceof ChainingHint) {
+            System.out.println("Painting chaning hit graph");
+            ChainingHint chint = (ChainingHint) hit;
+            Collection<Link> links = chint.getLinks(0);
+            paintCandiLinks(links, ColorRed);
+        }
     }
+
+    private void paintCandiLinks(Collection<Link> links, Color color) {
+        for (Link link : links) {
+
+            Cell dst = link.getDstCell();
+            int dstValue = link.getDstValue();
+
+            Cell src = link.getSrcCell();
+            int srcValue = link.getSrcValue();
+
+            if(dst.getX() == src.getX() && dst.getY() == src.getY())
+                continue;
+
+
+
+            int candiX = getCandiX(src, srcValue);
+            int candiY = getCandiY(src, srcValue);
+            int candjX = getCandiX(dst, dstValue);
+            int candjY = getCandiY(dst, dstValue);
+
+            g2d.setColor(color);
+
+            int[] coordinates = getStartAndEndPoints(candiX,candiY,candjX,candjY);
+            this.drawArrow(coordinates[0],coordinates[1],coordinates[2],coordinates[3], color);
+        }
+    }
+
+    int[] getStartAndEndPoints(int startX, int startY, int endX, int endY) {
+
+        int width = candiWidth;
+        int height = candiHeight;
+        if (startX == endX) {
+            startX += width / 2;
+            endX += width / 2;
+        } else if (startX > endX) {
+            endX += width + width / 5;
+        } else {
+            startX += width + width / 5;
+        }
+
+        if (startY == endY) {
+            startY += height / 2;
+            endY += height / 2;
+        } else if (startY > endY) {
+            endY += height + height / 5;
+        } else {
+            startY += height + height / 5;
+        }
+
+        return new int[]{
+                startX,
+                startY,
+                endX,
+                endY
+        };
+    }
+
+    ;
+    private int getCandiX(Cell cell, int value) {
+
+        int x = getCellX( cell.getX());
+        int y = getCellY( cell.getY());
+
+        int yy = value / 3;
+        int xx = (value-1) % 3 ;
+
+        return  x + cellPadding + xx * (candiWidth + candiMargin);
+    }
+
+    private int getCandiY(Cell cell, int value) {
+
+        int x = getCellX( cell.getX());
+        int y = getCellY( cell.getY());
+
+        int yy = (value - 1) / 3;
+        int xx = value % 3;
+
+        return y + cellPadding + yy * (candiHeight + candiMargin);
+    }
+
 
     private void paintDirectHint(DirectHint hit) {
 
@@ -572,18 +658,17 @@ public class Grid2graph {
         Grid.Region r = hint.getRegions()[0];
 
         Map<Cell, Cell> counterMap = getConterValue(hint);
-        if(counterMap == null){
+        if (counterMap == null) {
             paintCandiOn();
             //TODO
 
             paintDirectHint((DirectHint) hint);
-        }else {
+        } else {
             paintCellsInRegion(theCell, r, counterMap);
             painHighlightalues();
         }
         paintHighlightRegion(r);
     }
-
 
 
     private Map<Cell, Cell> getConterValue(Hint hint) {
@@ -592,30 +677,30 @@ public class Grid2graph {
         Grid.Region r = hint.getRegions()[0];
         int value = hint.getValue();
 
-        if(r==null)
+        if (r == null)
             return null;
 
 
-        for(Cell c: r.getCellSet()){
-            if(c.getX() == hint.getCell().getX() && c.getY() == hint.getCell().getY())
+        for (Cell c : r.getCellSet()) {
+            if (c.getX() == hint.getCell().getX() && c.getY() == hint.getCell().getY())
                 continue;
-            if(c.getValue() == 0){
+            if (c.getValue() == 0) {
                 boolean putted = false;
                 for (Class<? extends Grid.Region> regionType : currentGrid.getRegionTypes()) {
                     Grid.Region region = currentGrid.getRegionAt(regionType, c.getX(), c.getY());
                     for (int i = 0; i < 9; i++) {
                         Cell other = region.getCell(i);
 
-                        if(other.getValue() == value) {
+                        if (other.getValue() == value) {
                             map.put(c, other);
                             putted = true;
                             break;
                         }
                     }
-                    if(putted)
+                    if (putted)
                         break;
                 }
-                if(!putted){
+                if (!putted) {
                     //some cell do not have a direct counterpart
                     return null;
                 }
@@ -639,7 +724,7 @@ public class Grid2graph {
                 //g2d.fillRect(x, y, cellWidth, cellHeight);
 
                 g2d.setStroke(new BasicStroke(5));
-                g2d.drawOval(x+cellPadding*3/2,y+cellPadding*3/2,(cellWidth-3*cellPadding), (cellWidth-3*cellPadding));
+                g2d.drawOval(x + cellPadding * 3 / 2, y + cellPadding * 3 / 2, (cellWidth - 3 * cellPadding), (cellWidth - 3 * cellPadding));
             } else if (currentGrid.getCell(c.getX(), c.getY()).getValue() == 0) {
                 // draw X
                 paintCrossInCell(g2d, x, y);
@@ -658,11 +743,11 @@ public class Grid2graph {
     }
 
     private void paintCounterLine(Graphics2D g2d, Cell theCell, Cell counter) {
-        int x = getCellX(theCell.getX()) + cellWidth/2;
-        int y = getCellY(theCell.getY()) + cellHeight/2;
-        int x2 = getCellX(counter.getX()) + cellWidth/2;
-        int y2 = getCellY(counter.getY()) + cellHeight/2;
-        g2d.drawLine(x,y,x2,y2);
+        int x = getCellX(theCell.getX()) + cellWidth / 2;
+        int y = getCellY(theCell.getY()) + cellHeight / 2;
+        int x2 = getCellX(counter.getX()) + cellWidth / 2;
+        int y2 = getCellY(counter.getY()) + cellHeight / 2;
+        g2d.drawLine(x, y, x2, y2);
     }
 
 
@@ -707,9 +792,10 @@ public class Grid2graph {
         this.outputFilepath = outputFilepath;
     }
 
-    private void drawArrow(int x1, int y1, int x2, int y2, int arrowSize) {
+    private void drawArrow(int x1, int y1, int x2, int y2, Color color) {
+        int arrowSize = 12;
         // 绘制主线
-        g2d.setColor(ColorGreen);
+        g2d.setColor(color);
         g2d.setStroke(new BasicStroke(2));
         g2d.drawLine(x1, y1, x2, y2);
         // 计算箭头的角度

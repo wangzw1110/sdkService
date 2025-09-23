@@ -16,11 +16,11 @@ import java.util.Map;
 
 public class GenerateDaily2025 {
 
-    public static String FILE_PATH ="/Users/williamw/Documents/Sudoku/WxDailySudoku/2022/";
+    public static String FILE_PATH ="/Users/williamw/Documents/Sudoku/WxDailySudoku/2026/";
 
 
-    int max = 370;
-    static  LocalDate startDate = LocalDate.of(2022, 1, 1);
+    int max = 365;
+    static  LocalDate startDate = LocalDate.of(2026, 1, 1);
 
     public static void main(String[] args) {
         RuleSettings.settings();
@@ -31,11 +31,11 @@ public class GenerateDaily2025 {
 
         ArrayList<Symmetry> noneSymm = new ArrayList<>();
 
-        theGener.goGen(1.0, 2, "easy",fullSymm);
+       // theGener.goGen(1.0, 2, "easy",fullSymm);
 
         noneSymm.add(Symmetry.Orthogonal);
-        theGener.goGen(2, 3, "normal",noneSymm);
-        theGener.goGen(3, 5, "hard",noneSymm);
+       // theGener.goGen(1.3, 3, "medium",noneSymm);
+        theGener.goGen(2.5, 5, "hard",noneSymm);
     }
 
     public void goGen(double minDiff, double maxDiff, String level,ArrayList<Symmetry> symm ){
@@ -64,7 +64,7 @@ public class GenerateDaily2025 {
             //System.out.println(pd);
             System.out.print('.');
             if(index%100 == 0)
-                System.out.println("\n");
+                System.out.print("\n");
         }
         System.out.println("\ndone gen. "+level);
         output2JSONFile(puzzles, level);
@@ -82,8 +82,6 @@ public class GenerateDaily2025 {
             String jsonString = objectMapper.writeValueAsString(puzzles);
 
             FileOutputStream outputStream = new FileOutputStream(FILE_PATH + filename+"."+startDate.getYear()+".json");
-
-
             byte[] jsonBytes = jsonString.getBytes();
 
             //outputStream.write(("var puzzleData"+startDate.getYear()+" = ").getBytes());
@@ -92,7 +90,7 @@ public class GenerateDaily2025 {
 
             //outputStream.write(("module.exports = puzzleData"+startDate.getYear()+";").getBytes());
 
-            System.out.println("问题已成功写入到" + FILE_PATH + "的"+filename+"JSON 文件。");
+            System.out.println("问题已成功写入到" + FILE_PATH + "的 "+filename+" JSON 文件。");
         } catch (FileNotFoundException e) {
             System.out.println("写入问题时出现错误：" + e.getMessage());
         } catch (IOException e) {

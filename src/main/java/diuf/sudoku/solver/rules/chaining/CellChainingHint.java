@@ -152,8 +152,8 @@ public class CellChainingHint extends ChainingHint {
         String assertions = "";
         for (Potential curTarget : chains.values()) {
             Potential curSource = getSrcPotential(curTarget);
-            assertions += "<li>If " + curSource.toWeakString()
-                    + ", then " + curTarget.toStrongString();
+            assertions += "<li>若 " + curSource.toWeakString()
+                    + ", 则 " + curTarget.toStrongString();
         }
         String cellName = srcCell.toString();
         Potential target = chains.values().iterator().next();
@@ -168,9 +168,9 @@ public class CellChainingHint extends ChainingHint {
         int index = 1;
         for (Potential curTarget : chains.values()) {
             Potential curSource = getSrcPotential(curTarget);
-            htmlChains.append("Chain " + index + ": <b>If " + curSource.toWeakString()
-                    + ", then " + curTarget.toStrongString() + "</b>" 
-                    + " (View " + index + "):<br>\n");
+            htmlChains.append("链-" + index + ": <b>若 " + curSource.toWeakString()
+                    + ", 那么 " + curTarget.toStrongString() + "</b>"
+                    + " (见: " + index + "):<br>\n");
             String curChain = getHtmlChain(curTarget);
             htmlChains.append(curChain);
             htmlChains.append("<br>\n");

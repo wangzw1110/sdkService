@@ -2,6 +2,7 @@ package com.jsudoku.interesting;
 
 import com.jsudoku.generators.RuleSettings;
 import com.jsudoku.generators.SdkUtils;
+import com.jsudoku.generators.aritcle.JudgePuzzleInteresting;
 import diuf.sudoku.Grid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

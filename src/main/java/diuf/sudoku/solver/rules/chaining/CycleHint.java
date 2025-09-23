@@ -182,7 +182,7 @@ public class CycleHint extends ChainingHint {
         String value = Integer.toString(dstOn.value);
         String commonName = "";
         if (!isYChain && getSelectedCells().length == 4)
-            commonName = "(Generalized X-Wing)";
+            commonName = "(X-Wing)";
         String onChain = getHtmlChain(dstOn);
         String offChain = getHtmlChain(dstOff);
         result = HtmlLoader.format(result, cells, value, commonName,

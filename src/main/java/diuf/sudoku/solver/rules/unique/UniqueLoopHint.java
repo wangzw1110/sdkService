@@ -88,6 +88,7 @@ public abstract class UniqueLoopHint extends IndirectHint implements Rule {
     public abstract int getType();
 
     public double getDifficulty() {
+        //double result = 5.5;
         double result = 5.5;
         if (loop.size() >= 10)
             result += 0.3;

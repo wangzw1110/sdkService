@@ -5,13 +5,20 @@
  */
 package diuf.sudoku.solver.rules.chaining;
 
-import java.util.*;
-
-import diuf.sudoku.*;
-import diuf.sudoku.Grid.*;
-import diuf.sudoku.solver.*;
+import diuf.sudoku.Cell;
+import diuf.sudoku.Grid;
+import diuf.sudoku.Grid.Block;
+import diuf.sudoku.Grid.Column;
+import diuf.sudoku.Grid.Region;
+import diuf.sudoku.solver.Hint;
+import diuf.sudoku.solver.HintsAccumulator;
+import diuf.sudoku.solver.IndirectHint;
+import diuf.sudoku.solver.IndirectHintProducer;
 import diuf.sudoku.solver.rules.*;
-import diuf.sudoku.tools.*;
+import diuf.sudoku.tools.LinkedSet;
+import diuf.sudoku.tools.SingletonBitSet;
+
+import java.util.*;
 
 /**
  * Implementation of all solving techniques involving chains of implications.
@@ -32,11 +39,12 @@ public class Chaining implements IndirectHintProducer {
 
     /**
      * Create the engine for searching forcing chains.
+     *
      * @param isMultipleEnabled Whether multiple forcing chains (Cell and Region Forcing
-     * Chains) are searched
-     * @param isDynamic Whether dynamic forcing chains are included
-     * @param isNishio Whether Nishio mode is activated
-     * Only used if <tt>isDynamic</tt> and <tt>isMultiple</tt> are <tt>false</tt>.
+     *                          Chains) are searched
+     * @param isDynamic         Whether dynamic forcing chains are included
+     * @param isNishio          Whether Nishio mode is activated
+     *                          Only used if <tt>isDynamic</tt> and <tt>isMultiple</tt> are <tt>false</tt>.
      */
     public Chaining(boolean isMultipleEnabled, boolean isDynamic, boolean isNishio, int level) {
         this.isMultipleEnabled = isMultipleEnabled;
@@ -78,6 +86,7 @@ public class Chaining implements IndirectHintProducer {
 
     /**
      * Search for hints on the given grid
+     *
      * @param grid the grid on which to search fro hints
      * @return the hints found
      */
@@ -121,7 +130,7 @@ public class Chaining implements IndirectHintProducer {
     }
 
     private List<ChainingHint> getLoopHintList(Grid grid, boolean isYChainEnabled,
-            boolean isXChainEnabled) {
+                                               boolean isXChainEnabled) {
         List<ChainingHint> result = new ArrayList<ChainingHint>();
         // Iterate on all empty cells
         for (int y = 0; y < 9; y++) {
@@ -136,7 +145,7 @@ public class Chaining implements IndirectHintProducer {
                                 Potential pOn = new Potential(cell, value, true);
                                 doUnaryChaining(grid, pOn, result, isYChainEnabled, isXChainEnabled);
                             }
-                        } 
+                        }
                     }
                 } // if empty
             } // for x
@@ -146,7 +155,8 @@ public class Chaining implements IndirectHintProducer {
 
     /**
      * Search for hints on the given grid
-     * @param grid the grid on which to search for hints
+     *
+     * @param grid            the grid on which to search for hints
      * @param isYChainEnabled whether Y-Links are used in "on to off" searches
      * @param isXChainEnabled whether X-Links are used in "off to on" searches
      * @return the hints found
@@ -162,9 +172,9 @@ public class Chaining implements IndirectHintProducer {
                     if (cardinality > 2 || (cardinality > 1 && isDynamic)) {
                         // Prepare storage and accumulator for "Cell Reduction"
                         Map<Integer, LinkedSet<Potential>> valueToOn =
-                            new HashMap<Integer, LinkedSet<Potential>>();
+                                new HashMap<Integer, LinkedSet<Potential>>();
                         Map<Integer, LinkedSet<Potential>> valueToOff =
-                            new HashMap<Integer, LinkedSet<Potential>>();
+                                new HashMap<Integer, LinkedSet<Potential>>();
                         LinkedSet<Potential> cellToOn = null;
                         LinkedSet<Potential> cellToOff = null;
 
@@ -248,14 +258,15 @@ public class Chaining implements IndirectHintProducer {
 
     /**
      * Look for, and add single focring chains, and bidirectional cycles.
-     * @param grid the sudoku grid
-     * @param pOn the starting potential
-     * @param result filled with the hints found
+     *
+     * @param grid            the sudoku grid
+     * @param pOn             the starting potential
+     * @param result          filled with the hints found
      * @param isYChainEnabled whether y-chain are enabled
      * @param isXChainEnabled whether x-chains are enabled
      */
     private void doUnaryChaining(Grid grid, final Potential pOn, List<ChainingHint> result,
-            boolean isYChainEnabled, boolean isXChainEnabled) {
+                                 boolean isYChainEnabled, boolean isXChainEnabled) {
 
         if (pOn.cell.getPotentialValues().cardinality() > 2
                 && !isXChainEnabled)
@@ -334,18 +345,19 @@ public class Chaining implements IndirectHintProducer {
      * </ul>
      * Note that if a potential belongs to all the four sets, the Sudoku has no solution.
      * This is not checked.
-     * @param grid the grid
-     * @param p the potential to gather hints from
-     * @param accu the accumulator for hints
-     * @param onToOn an empty set, filled with potentials that get on if the given
-     * potential is on.
+     *
+     * @param grid    the grid
+     * @param p       the potential to gather hints from
+     * @param accu    the accumulator for hints
+     * @param onToOn  an empty set, filled with potentials that get on if the given
+     *                potential is on.
      * @param onToOff an empty set, filled with potentials that get off if the given
-     * potential is on.
+     *                potential is on.
      * @throws InterruptedException
      */
     private void doBinaryChaining(Grid grid, Potential pOn, Potential pOff,
-            List<ChainingHint> result, LinkedSet<Potential> onToOn,
-            LinkedSet<Potential> onToOff, boolean doReduction, boolean doContradiction) {
+                                  List<ChainingHint> result, LinkedSet<Potential> onToOn,
+                                  LinkedSet<Potential> onToOff, boolean doReduction, boolean doContradiction) {
 
         Potential[] absurdPotential = null;
         LinkedSet<Potential> offToOn = new LinkedSet<Potential>();
@@ -404,7 +416,7 @@ public class Chaining implements IndirectHintProducer {
     }
 
     private void doRegionChainings(Grid grid, List<ChainingHint> result, Cell cell,
-            int value, LinkedSet<Potential> onToOn, LinkedSet<Potential> onToOff) {
+                                   int value, LinkedSet<Potential> onToOn, LinkedSet<Potential> onToOff) {
         for (Class<? extends Grid.Region> regionType : grid.getRegionTypes()) {
             Grid.Region region = grid.getRegionAt(regionType, cell.getX(), cell.getY());
             BitSet potentialPositions = region.getPotentialPositions(value);
@@ -418,15 +430,15 @@ public class Chaining implements IndirectHintProducer {
                 // Do we meet region for the first time ?
                 if (firstCell.equals(cell)) {
                     Map<Integer, LinkedSet<Potential>> posToOn =
-                        new HashMap<Integer, LinkedSet<Potential>>();
+                            new HashMap<Integer, LinkedSet<Potential>>();
                     Map<Integer, LinkedSet<Potential>> posToOff =
-                        new HashMap<Integer, LinkedSet<Potential>>();
+                            new HashMap<Integer, LinkedSet<Potential>>();
                     LinkedSet<Potential> regionToOn = new LinkedSet<Potential>();
                     LinkedSet<Potential> regionToOff = new LinkedSet<Potential>();
 
                     // Iterate on potential positions within the region
                     for (int pos = potentialPositions.nextSetBit(0); pos >= 0;
-                            pos = potentialPositions.nextSetBit(pos + 1)) {
+                         pos = potentialPositions.nextSetBit(pos + 1)) {
                         Cell otherCell = region.getCell(pos);
                         if (otherCell.equals(cell)) {
                             posToOn.put(pos, onToOn);
@@ -468,8 +480,9 @@ public class Chaining implements IndirectHintProducer {
      * Get the set of all {@link Potential}s that cannot be
      * valid (are "off") if the given potential is "on"
      * (i.e. if its value is the correct one for the cell).
+     *
      * @param grid the Sudoku grid
-     * @param p the potential that is assumed to be "on"
+     * @param p    the potential that is assumed to be "on"
      * @return the set of potentials that must be "off"
      */
     private Set<Potential> getOnToOff(Grid grid, Potential p, boolean isYChainEnabled) {
@@ -481,7 +494,7 @@ public class Chaining implements IndirectHintProducer {
             for (int value = 1; value <= 9; value++) {
                 if (value != p.value && potentialValues.get(value))
                     result.add(new Potential(p.cell, value, false, p,
-                            Potential.Cause.NakedSingle, "the cell can contain only one value"));
+                            Potential.Cause.NakedSingle,  null));
             }
         }
 
@@ -493,14 +506,14 @@ public class Chaining implements IndirectHintProducer {
                 if (!cell.equals(p.cell) && cell.hasPotentialValue(p.value))
                     result.add(new Potential(cell, p.value, false, p,
                             getRegionCause(region),
-                            "the value can occur only once in the " + region.toString()));
+                             region.toString()+"中没有其他地方填入数字"+p.value));
             }
         }
         return result;
     }
 
     private void addHiddenParentsOfCell(Potential p, Grid grid, Grid source,
-            LinkedSet<Potential> offPotentials) {
+                                        LinkedSet<Potential> offPotentials) {
         int x = p.cell.getX();
         int y = p.cell.getY();
         Cell curCell = grid.getCell(x, y);
@@ -518,7 +531,7 @@ public class Chaining implements IndirectHintProducer {
     }
 
     private void addHiddenParentsOfRegion(Potential p, Grid grid, Grid source,
-            Grid.Region curRegion, LinkedSet<Potential> offPotentials) {
+                                          Grid.Region curRegion, LinkedSet<Potential> offPotentials) {
         Grid.Region srcRegion = source.getRegionAt(curRegion.getClass(),
                 p.cell.getX(), p.cell.getY());
         BitSet curPositions = curRegion.copyPotentialPositions(p.value);
@@ -549,13 +562,14 @@ public class Chaining implements IndirectHintProducer {
      * Get the set of all {@link Potential}s that must be
      * "on" (i.e. if their values are their correct cell's values)
      * if the given potential is not valid ("off").
+     *
      * @param grid the Sudoku grid
-     * @param p the potential that is assumed to be "off"
+     * @param p    the potential that is assumed to be "off"
      * @return the set of potentials that must be "on"
      */
     private Set<Potential> getOffToOn(Grid grid, Potential p, Grid source,
-            LinkedSet<Potential> offPotentials, boolean isYChainEnabled,
-            boolean isXChainEnabled) {
+                                      LinkedSet<Potential> offPotentials, boolean isYChainEnabled,
+                                      boolean isXChainEnabled) {
         Set<Potential> result = new LinkedHashSet<Potential>();
 
         if (isYChainEnabled) {
@@ -566,7 +580,7 @@ public class Chaining implements IndirectHintProducer {
                 if (otherValue == p.value)
                     otherValue = potentialValues.nextSetBit(otherValue + 1);
                 Potential pOn = new Potential(p.cell, otherValue, true, p,
-                        Potential.Cause.NakedSingle, "only remaining possible value in the cell");
+                        Potential.Cause.NakedSingle, null/*p.cell+"中不能填"+p.value*/);
                 addHiddenParentsOfCell(pOn, grid, source, offPotentials);
                 result.add(pOn);
             }
@@ -590,7 +604,7 @@ public class Chaining implements IndirectHintProducer {
                     }
                     Potential pOn = new Potential(otherCell, p.value, true, p,
                             getRegionCause(region),
-                            "only remaining possible position in the " + region.toString());
+                             region.toString()+"中只有"+p.cell+"可以填"+p.value);
                     addHiddenParentsOfRegion(pOn, grid, source, region, offPotentials);
                     result.add(pOn);
                 }
@@ -614,8 +628,8 @@ public class Chaining implements IndirectHintProducer {
     }
 
     private void doCycles(Grid grid, LinkedSet<Potential> toOn,
-            LinkedSet<Potential> toOff, boolean isYChainEnabled,
-            boolean isXChainEnabled, List<Potential> cycles, Potential source) {
+                          LinkedSet<Potential> toOff, boolean isYChainEnabled,
+                          boolean isXChainEnabled, List<Potential> cycles, Potential source) {
         List<Potential> pendingOn = new LinkedList<Potential>(toOn);
         List<Potential> pendingOff = new LinkedList<Potential>(toOff);
         // Mind why this is a BFS and works. I learned that cycles are only found by DFS
@@ -660,8 +674,8 @@ public class Chaining implements IndirectHintProducer {
     }
 
     private void doForcingChains(Grid grid, LinkedSet<Potential> toOn,
-            LinkedSet<Potential> toOff, boolean isYChainEnabled,
-            List<Potential> chains, Potential source) {
+                                 LinkedSet<Potential> toOff, boolean isYChainEnabled,
+                                 List<Potential> chains, Potential source) {
         List<Potential> pendingOn = new LinkedList<Potential>(toOn);
         List<Potential> pendingOff = new LinkedList<Potential>(toOff);
         while (!pendingOn.isEmpty() || !pendingOff.isEmpty()) {
@@ -711,14 +725,15 @@ public class Chaining implements IndirectHintProducer {
      * or "off" as a result of the assumption.
      * <p>
      * Both sets must be disjoined, and remain disjoined after this call.
-     * @param grid the grid
-     * @param toOn the potentials that are assumed to be "on"
+     *
+     * @param grid  the grid
+     * @param toOn  the potentials that are assumed to be "on"
      * @param toOff the potentials that are assumed to be "off"
      * @return <code>null</code> on success; the first potential that would have
      * to be both "on" and "off" else.
      */
     private Potential[] doChaining(Grid grid, LinkedSet<Potential> toOn,
-            LinkedSet<Potential> toOff) {
+                                   LinkedSet<Potential> toOff) {
         grid.copyTo(saveGrid);
         try {
             List<Potential> pendingOn = new LinkedList<Potential>(toOn);
@@ -732,7 +747,7 @@ public class Chaining implements IndirectHintProducer {
                         if (toOn.contains(pOn)) {
                             // Contradiction found
                             pOn = toOn.get(pOn); // Retrieve version of conjugate with parents
-                            return new Potential[] {pOn, pOff}; // Cannot be both on and off at the same time
+                            return new Potential[]{pOn, pOff}; // Cannot be both on and off at the same time
                         } else if (!toOff.contains(pOff)) {
                             // Not processed yet
                             toOff.add(pOff);
@@ -750,7 +765,7 @@ public class Chaining implements IndirectHintProducer {
                         if (toOff.contains(pOff)) {
                             // Contradiction found
                             pOff = toOff.get(pOff); // Retrieve version of conjugate with parents
-                            return new Potential[] {pOn, pOff}; // Cannot be both on and off at the same time
+                            return new Potential[]{pOn, pOff}; // Cannot be both on and off at the same time
                         } else if (!toOn.contains(pOn)) {
                             // Not processed yet
                             toOn.add(pOn);
@@ -778,7 +793,7 @@ public class Chaining implements IndirectHintProducer {
      * Get all non-trivial implications (involving fished, naked/hidden sets, etc).
      */
     private Collection<Potential> getAdvancedPotentials(final Grid grid, final Grid source,
-            final LinkedSet<Potential> offPotentials) {
+                                                        final LinkedSet<Potential> offPotentials) {
         final Collection<Potential> result = new ArrayList<Potential>();
         if (otherRules == null) {
             otherRules = new ArrayList<IndirectHintProducer>();
@@ -805,9 +820,9 @@ public class Chaining implements IndirectHintProducer {
             try {
                 rule.getHints(grid, new HintsAccumulator() {
                     public void add(Hint hint0) {
-                        IndirectHint hint = (IndirectHint)hint0;
+                        IndirectHint hint = (IndirectHint) hint0;
                         Collection<Potential> parents =
-                            ((HasParentPotentialHint)hint).getRuleParents(source, grid);
+                                ((HasParentPotentialHint) hint).getRuleParents(source, grid);
                         /*
                          * If no parent can be found, the rule probably already exists without
                          * the chain. Therefore it is useless to include it in the chain.
@@ -815,8 +830,8 @@ public class Chaining implements IndirectHintProducer {
                         if (!parents.isEmpty()) {
                             ChainingHint nested = null;
                             if (hint instanceof ChainingHint)
-                                nested = (ChainingHint)hint;
-                            Map<Cell,BitSet> removable = hint.getRemovablePotentials();
+                                nested = (ChainingHint) hint;
+                            Map<Cell, BitSet> removable = hint.getRemovablePotentials();
                             assert !removable.isEmpty();
                             for (Cell cell : removable.keySet()) {
                                 BitSet values = removable.get(cell);
@@ -835,7 +850,7 @@ public class Chaining implements IndirectHintProducer {
                         }
                     }
                 });
-            } catch(InterruptedException ex) {
+            } catch (InterruptedException ex) {
                 ex.printStackTrace();
             }
             index++;
@@ -844,7 +859,7 @@ public class Chaining implements IndirectHintProducer {
     }
 
     private CycleHint createCycleHint(Grid grid, Potential dstOn, Potential dstOff,
-            boolean isYChain, boolean isXChain) {
+                                      boolean isYChain, boolean isXChain) {
 
         // Build list of cells in the chain
         Collection<Cell> cells = new LinkedHashSet<Cell>();
@@ -878,7 +893,7 @@ public class Chaining implements IndirectHintProducer {
         // Build removable potentials
         Collection<Potential> cancel = cancelForw;
         cancel.retainAll(cancelBack);
-        Map<Cell,BitSet> removable = new HashMap<Cell,BitSet>();
+        Map<Cell, BitSet> removable = new HashMap<Cell, BitSet>();
         for (Potential rp : cancel) {
             BitSet values = removable.get(rp.cell);
             if (values == null)
@@ -891,7 +906,7 @@ public class Chaining implements IndirectHintProducer {
     }
 
     private ForcingChainHint createForcingChainHint(Grid grid, Potential target,
-            boolean isYChain, boolean isXChain) {
+                                                    boolean isYChain, boolean isXChain) {
 
         Map<Cell, BitSet> removable = new HashMap<Cell, BitSet>();
         if (!target.isOn)
@@ -909,11 +924,11 @@ public class Chaining implements IndirectHintProducer {
     }
 
     private BinaryChainingHint createChainingOnHint(Potential dstOn, Potential dstOff,
-            Potential source, Potential target, boolean isAbsurd) {
+                                                    Potential source, Potential target, boolean isAbsurd) {
 
         // Build removable potentials (all values different that target value)
-        Map<Cell,BitSet> cellRemovablePotentials = new HashMap<Cell,BitSet>();
-        BitSet removable = (BitSet)target.cell.getPotentialValues().clone();
+        Map<Cell, BitSet> cellRemovablePotentials = new HashMap<Cell, BitSet>();
+        BitSet removable = (BitSet) target.cell.getPotentialValues().clone();
         removable.set(target.value, false);
         if (!removable.isEmpty())
             cellRemovablePotentials.put(target.cell, removable);
@@ -923,10 +938,10 @@ public class Chaining implements IndirectHintProducer {
     }
 
     private BinaryChainingHint createChainingOffHint(Potential dstOn, Potential dstOff,
-            Potential source, Potential target, boolean isAbsurd) {
+                                                     Potential source, Potential target, boolean isAbsurd) {
 
         // Build removable potentials (target value)
-        Map<Cell,BitSet> cellRemovablePotentials = new HashMap<Cell,BitSet>();
+        Map<Cell, BitSet> cellRemovablePotentials = new HashMap<Cell, BitSet>();
         cellRemovablePotentials.put(target.cell, SingletonBitSet.create(target.value));
 
         return new BinaryChainingHint(this, cellRemovablePotentials, source, dstOn, dstOff,
@@ -934,12 +949,12 @@ public class Chaining implements IndirectHintProducer {
     }
 
     private CellChainingHint createCellReductionHint(Cell srcCell, Potential target,
-            Map<Integer, LinkedSet<Potential>> outcomes) {
+                                                     Map<Integer, LinkedSet<Potential>> outcomes) {
 
         // Build removable potentials
-        Map<Cell,BitSet> cellRemovablePotentials = new HashMap<Cell,BitSet>();
+        Map<Cell, BitSet> cellRemovablePotentials = new HashMap<Cell, BitSet>();
         if (target.isOn) {
-            BitSet removable = (BitSet)target.cell.getPotentialValues().clone();
+            BitSet removable = (BitSet) target.cell.getPotentialValues().clone();
             removable.set(target.value, false);
             if (!removable.isEmpty())
                 cellRemovablePotentials.put(target.cell, removable);
@@ -961,12 +976,12 @@ public class Chaining implements IndirectHintProducer {
     }
 
     private RegionChainingHint createRegionReductionHint(Grid.Region region, int value,
-            Potential target, Map<Integer, LinkedSet<Potential>> outcomes) {
+                                                         Potential target, Map<Integer, LinkedSet<Potential>> outcomes) {
 
         // Build removable potentials
-        Map<Cell,BitSet> cellRemovablePotentials = new HashMap<Cell,BitSet>();
+        Map<Cell, BitSet> cellRemovablePotentials = new HashMap<Cell, BitSet>();
         if (target.isOn) {
-            BitSet removable = (BitSet)target.cell.getPotentialValues().clone();
+            BitSet removable = (BitSet) target.cell.getPotentialValues().clone();
             removable.set(target.value, false);
             if (!removable.isEmpty())
                 cellRemovablePotentials.put(target.cell, removable);
@@ -990,7 +1005,7 @@ public class Chaining implements IndirectHintProducer {
 
     public String getCommonName(ChainingHint hint) {
         if (!isDynamic && !isMultipleEnabled) {
-            if (hint.isXChain) 
+            if (hint.isXChain)
                 return "X-Chain";
             else
                 return "Y-Chain";

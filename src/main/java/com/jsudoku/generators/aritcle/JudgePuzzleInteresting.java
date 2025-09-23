@@ -1,7 +1,8 @@
-package com.jsudoku.interesting;
+package com.jsudoku.generators.aritcle;
 
 import com.jsudoku.generators.HtmlFileOutputer;
 import com.jsudoku.generators.SdkUtils;
+import com.jsudoku.generators.model.PuzzleInteresting;
 import diuf.sudoku.Grid;
 import diuf.sudoku.generator.Generator;
 import diuf.sudoku.solver.DirectHint;
@@ -53,7 +54,7 @@ public class JudgePuzzleInteresting {
 
     double maxDiff = 6;
     HtmlFileOutputer output = new HtmlFileOutputer(FILE_PATH, FILE_NAME);
-    static String testString2 = "009005300030601000000900080700000060604029000800000010000500030050807000008002400";
+    static String testString2 = "000304000002800030034002008570000000000010700908000001000060410060000300007009002";
 
     public static void main(String[] args) {
         JudgePuzzleInteresting judge = new JudgePuzzleInteresting();
@@ -151,6 +152,59 @@ public class JudgePuzzleInteresting {
             return indirectCnt - (directCnt / hardcore);
         else
             return indirectCnt;
+    }
+
+
+    public PuzzleInteresting judgeInterestingAndDifficulty(String gridstr) {
+        PuzzleInteresting pzl = new PuzzleInteresting();
+        boolean log = false;
+
+        grid = utils.parseString(gridstr);
+        Solver solver = new Solver(grid);
+        solver.rebuildPotentialValues();
+        HashMap<String, Integer> result = new HashMap<>();
+        int directCnt = 0, indirectCnt = 0;
+        double difficulty = 0;
+        while (!solver.isSolved()) {
+            List<Hint> hits = solver.getAllHints(null);
+            if (difficulty < solver.getDifficulty()) {
+                difficulty = solver.getDifficulty();
+            }
+            if (hits.isEmpty()) {
+                logger.info("*** no hint ***");
+                break;
+            }
+
+            Hint hint = hits.get(0);
+            //logger.info("============= STEP "+index+" =============");
+            for (Hint hit : hits) {
+                hint = utils.theEasyOne(hint, hit);
+            }
+
+            String hintname = hint.getName();
+            //String hintclass =hint.getClass().toString(); ;//.getName();
+            //String hintname=hintclass.replaceAll("class diuf.sudoku.solver.rules.","").replaceAll("Hint","");
+            if (result.get(hintname) == null) {
+                result.put(hintname, 1);
+            } else {
+                int cnt = result.get(hintname);
+                cnt++;
+                result.put(hintname, cnt);
+                ;
+            }
+
+            if (hint instanceof DirectHint) {
+                directCnt++;
+            } else {
+                indirectCnt++;
+            }
+            hint.apply();
+
+        }// is Solved;
+
+        pzl.setiLevel(indirectCnt);
+        pzl.setDiffi(difficulty);
+        return pzl;
     }
 
     protected synchronized static void printRunning(){

@@ -1,7 +1,6 @@
 package com.jsudoku.generators.aritcle;
 
 import com.jsudoku.generators.FileOutputer;
-import com.jsudoku.generators.HtmlFileOutputer;
 import com.jsudoku.generators.HtmlGrap2FileOutputer;
 import diuf.sudoku.Grid;
 import diuf.sudoku.solver.Hint;
@@ -16,7 +15,7 @@ public class GenerateAriticalNew {
 
 
     private static final String FILE_NAME = "solution.html";
-    static String testString = "000000000000389000860102034000020000021803450007000100040906080052000360000000000";
+    static String testString = "070908020600000004010000050900080002000603000100050008020000060500000009060204030";
 
     private FileOutputer output = new HtmlGrap2FileOutputer(FILE_PATH, FILE_NAME);
 
@@ -116,46 +115,6 @@ public class GenerateAriticalNew {
 
     }
 
-/*
-    public Map<Rule,Integer> solve(Solver solver, Asker asker) {
-        // rebuildPotentialValues();
-        Map<Rule,Integer> usedRules = new TreeMap<Rule,Integer>(new Solver.RuleComparer());
-        boolean isUsingAdvanced = false;
-        while (!solver.isSolved()) {
-            SingleHintAccumulator accu = new SingleHintAccumulator();
-            try {
-                for (HintProducer producer : solver.directHintProducers)
-                    producer.getHints(grid, accu);
-                for (IndirectHintProducer producer : indirectHintProducers)
-                    producer.getHints(grid, accu);
-                for (IndirectHintProducer producer : chainingHintProducers)
-                    producer.getHints(grid, accu);
-                for (IndirectHintProducer producer : chainingHintProducers2)
-                    producer.getHints(grid, accu);
-                if (!(advancedHintProducers.isEmpty() && experimentalHintProducers.isEmpty()) &&
-                        (asker == null || isUsingAdvanced || asker.ask(ADVANCED_WARNING1))) {
-                    isUsingAdvanced = true;
-                    for (IndirectHintProducer producer : advancedHintProducers)
-                        producer.getHints(grid, accu);
-                    for (IndirectHintProducer producer : experimentalHintProducers) {
-                        if (Settings.getInstance().isUsingAllTechniques())
-                            producer.getHints(grid, accu);
-                    }
-                }
-            } catch (InterruptedException willHappen) {}
-            Hint hint = accu.getHint();
-            if (hint == null)
-                throw new UnsupportedOperationException("Failed to solve this Sudoku");
-            assert hint instanceof Rule;
-            Rule rule = (Rule)hint;
-            if (usedRules.containsKey(rule))
-                usedRules.put(rule, usedRules.get(rule) + 1);
-            else
-                usedRules.put(rule, 1);
-            hint.apply();
-        }
-        return usedRules;
-    }*/
 
     private Grid parseString(String s) {
         Grid ret = new Grid();

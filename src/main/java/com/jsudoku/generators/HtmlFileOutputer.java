@@ -23,8 +23,6 @@ public class HtmlFileOutputer implements FileOutputer {
         this.filepath = fp;
         this.filename = filename;
         this.outputpath = fp + filename;
-
-
     }
 
     public void print(String o) {
