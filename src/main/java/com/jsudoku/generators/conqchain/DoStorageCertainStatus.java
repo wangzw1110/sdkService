@@ -19,12 +19,28 @@ public class DoStorageCertainStatus {
 
     SdkUtils utils = new SdkUtils();
 
-    public static String targetHintName = "Jellyfish";
+   // public static String targetHintName = "隐式";
 
-    public Grid judge2find() {
-        Grid grid = generate();
-        return showHintLogic(grid, targetHintName);
+
+    public static void main(String[] args) {
+        // UR3
+        //String targetHintName = "Unique Rectangle type 3";
+        //String targetGrid = "006090002001240000240000700060907000120000089000602040004000075000058900600070300";
+
+        // UR4
+        String targetHintName = "Unique Rectangle type 4";
+        String targetGrid = "000305000001000200050040090900501008068090150100608003070060020006000700000907000";
+        DoStorageCertainStatus dscs = new DoStorageCertainStatus();
+        SdkUtils sdk = new SdkUtils();
+        //Grid g = dscs.goJudgeing();
+
+        Grid g = sdk.parseString(targetGrid);
+        //Grid g = sdk.parseGridFromLongStr("100004000070000500009000080000200003000060000000400004090000200000008200082000187000080000002606000000260700000001830000900000001850000000809000050000800007000000018300000006620000002607000030000600000003800038002589000040000000800026010000300000002090000500000032070000001601000000336900000035600100004640027230000001680004000336100000035200096004642000090000900000026000324400003000070000003205000010000");
+        dscs.showHintLogic(g, targetHintName);
+
+        System.out.println(" let ansString = \"" + sdk.solve2answer(g.toSingleString())+"\";");
     }
+
 
     public Grid showHintLogic(Grid grid, String targethintname) {
 
@@ -64,9 +80,9 @@ public class DoStorageCertainStatus {
                 System.out.println(hint.toHtml());
 
                 beforeApply(hint);
-                System.out.println("LONGSTRING:\n" + new GridEncoder().fullyEncodeGrid(grid));
+                System.out.println("let longString = \"" + new GridEncoder().fullyEncodeGrid(grid)+"\";");
 
-                System.out.println("INIT_STRING:\n" + initString);
+                System.out.println(" let initStr = \"" + initString+"\";");
                 return grid;
             }
 
@@ -109,29 +125,7 @@ public class DoStorageCertainStatus {
         return gen.generate(utils.getSymmetries(), 3, 9);
     }
 
-    public Grid goJudgeing() {
-
-        int i = 1;
-        Grid grid;
-        do {
-            grid = judge2find();
-            System.out.println(i++);
-        } while (grid == null);
-        GridEncoder encoder = new GridEncoder();
-        System.out.println("LONGSTRING:\n" + encoder.fullyEncodeGrid(grid));
-        return grid;
-    }
 
 
-    public static void main(String[] args) {
-        DoStorageCertainStatus dscs = new DoStorageCertainStatus();
-        SdkUtils sdk = new SdkUtils();
-        //Grid g = dscs.goJudgeing();
 
-        Grid g = sdk.parseString("000409000900010008010306040780000051001000600450000072020804010500090007000605000");
-        //Grid g = sdk.parseGridFromLongStr("100004000070000500009000080000200003000060000000400004090000200000008200082000187000080000002606000000260700000001830000900000001850000000809000050000800007000000018300000006620000002607000030000600000003800038002589000040000000800026010000300000002090000500000032070000001601000000336900000035600100004640027230000001680004000336100000035200096004642000090000900000026000324400003000070000003205000010000");
-        dscs.showHintLogic(g, targetHintName);
-
-        System.out.println("ANSWER:\n" + sdk.solve2answer(g.toSingleString()));
-    }
 }

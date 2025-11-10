@@ -1,6 +1,7 @@
 package com.jsudoku.generators.aritcle;
 
 import com.jsudoku.generators.HtmlFileOutputer;
+import com.jsudoku.generators.RuleSettings;
 import com.jsudoku.generators.SdkUtils;
 import com.jsudoku.generators.model.PuzzleInteresting;
 import diuf.sudoku.Grid;
@@ -54,9 +55,11 @@ public class JudgePuzzleInteresting {
 
     double maxDiff = 6;
     HtmlFileOutputer output = new HtmlFileOutputer(FILE_PATH, FILE_NAME);
-    static String testString2 = "000304000002800030034002008570000000000010700908000001000060410060000300007009002";
+    static String testString2 = "200000016000509000800000000030400900600020000010000000000060080009000500040000000";
 
     public static void main(String[] args) {
+
+        RuleSettings.settingsAll();
         JudgePuzzleInteresting judge = new JudgePuzzleInteresting();
 
         int interestingLevel = judge.judge(testString2, true);

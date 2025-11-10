@@ -2,6 +2,7 @@ package com.jsudoku.generators.aritcle;
 
 import com.jsudoku.generators.FileOutputer;
 import com.jsudoku.generators.HtmlGrap2FileOutputer;
+import com.jsudoku.generators.RuleSettings;
 import diuf.sudoku.Grid;
 import diuf.sudoku.solver.Hint;
 import diuf.sudoku.solver.Rule;
@@ -15,13 +16,13 @@ public class GenerateAriticalNew {
 
 
     private static final String FILE_NAME = "solution.html";
-    static String testString = "070908020600000004010000050900080002000603000100050008020000060500000009060204030";
+    static String testString = "200000016000509000800000000030400900600020000010000000000060080009000500040000000";
 
     private FileOutputer output = new HtmlGrap2FileOutputer(FILE_PATH, FILE_NAME);
 
     public static void main(String[] args) {
 
-       // RuleSettings.settings();
+        RuleSettings.settings(true);
 
         GenerateAriticalNew ga = new GenerateAriticalNew();
 

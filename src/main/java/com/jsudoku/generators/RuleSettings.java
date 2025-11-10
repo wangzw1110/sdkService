@@ -32,7 +32,7 @@ public class RuleSettings {
 
         //System.out.println("*********** limited technique set ********");
 
-/*
+
         techs.add(SolvingTechnique.HiddenQuad);
 
         techs.add(SolvingTechnique.NakedQuad);
@@ -50,6 +50,8 @@ public class RuleSettings {
         techs.add(SolvingTechnique.MultipleForcingChain);
         techs.add(SolvingTechnique.DynamicForcingChain);
         /**/
+
+        //System.err.println("set to limited techs.");
         Settings.getInstance().setTechniques(techs);
 
     }
@@ -59,7 +61,6 @@ public class RuleSettings {
         Settings.getInstance().setRCNotation(false);
 
         EnumSet<SolvingTechnique> techs = Settings.getInstance().getTechniques();
-
         techs.clear();
 
         techs.add(SolvingTechnique.HiddenSingle);
@@ -124,6 +125,7 @@ public class RuleSettings {
         }
         Settings.getInstance().setTechniques(techs);
 
+        System.out.println("set to ALL techs.");
     }
 
     public static void settingsAll(){
@@ -159,5 +161,7 @@ public class RuleSettings {
         techs.add(SolvingTechnique.DynamicForcingChain);
 
         Settings.getInstance().setTechniques(techs);
+
+        System.err.println("set to ALL techs.");
     }
 }

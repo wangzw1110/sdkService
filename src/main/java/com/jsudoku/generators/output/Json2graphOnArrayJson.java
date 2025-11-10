@@ -17,7 +17,7 @@ public class Json2graphOnArrayJson {
     static String outputFilepath = "/Users/williamw/Documents/Sudoku/WxDailySudoku/newGen202503/";
 
     //static String inputfilepath = "/Users/williamw/IdeaProjects/sudokuService/src/test/puzzle.dat.js";
-    static String inputfilepath = "/Users/williamw/WeChatProjects/dailySudoku/miniprogram/PuzzleDatas.2025.js";
+    static String inputfilepath = "/Users/williamw/WeChatProjects/dailySudoku/miniprogram/PuzzleDatas.2024.js";
     SdkUtils utils = new SdkUtils();
 
     public static void main(String[] args) {
@@ -49,11 +49,12 @@ public class Json2graphOnArrayJson {
             images[0] = j2g.paint2png(eaysgrid, dates+" 简单", datek + "_easy");
             images[1] = j2g.paint2png(mediumgrid, dates+" 普通", datek + "_normal");
             images[2] = j2g.paint2png(hardgrid, dates+" 困难", datek + "_hard");
+
             j2g.paint2png(mastergrid, dates+" 大师", datek + "_master");
 
             System.out.println("No." + couting++ + " done: " + datek);
 
-            j2g.combineImages(images, datek);
+           // j2g.combineImages(images, datek);
         }
     }
 
